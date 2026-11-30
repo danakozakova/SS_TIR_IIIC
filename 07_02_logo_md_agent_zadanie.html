@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo, ručný Markdown, DESIGN.md a AGENTS.md — zadanie</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .5rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+nav a:hover { background: #312e81; color: white; }
+section { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+p  { margin-bottom: .85rem; }
+ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+li { margin-bottom: .5rem; }
+code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre  { background: #0f172a; color: #7dd3fc; padding: 1.4rem 1.8rem; border-radius: .75rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .92rem; overflow-x: auto; margin: 1rem 0 1.5rem; line-height: 1.7; white-space: pre-wrap; }
+pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac; } pre .tg { color: #60a5fa; } pre .kw { color: #c084fc; } pre .fill { color: #f472b6; font-weight: bold; }
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin-bottom: 1.5rem; }
+.uloha h2 { margin: 0 0 .5rem; color: #1e40af; font-size: 1.15rem; }
+.uloha p, .uloha li { margin: .25rem 0; color: #374151; }
+.projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+.projekt h2 { color: #15803d; }
+.bonus   { border-left: 4px solid #a855f7; background: #fdf4ff; }
+.bonus h2 { color: #7e22ce; }
+.check { background: #f0fdf4; border-left: 4px solid #22c55e; padding: .6rem 1.2rem; border-radius: 0 .4rem .4rem 0; margin: .75rem 0 .25rem; font-size: .95rem; }
+.cheat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; background: white; }
+.cheat th { background: #312e81; color: white; padding: .65rem 1rem; text-align: left; }
+.cheat td { padding: .55rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.oddelovac { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>07_02 Zadanie</strong>
+  <a href="#k1">1 ZADANIE.md</a>
+  <a href="#k2">2 SVG Logo</a>
+  <a href="#k3">3 DESIGN.md</a>
+  <a href="#k4">4 AGENTS.md &amp; Test</a>
+  <a href="#checklist">Kontrola</a>
+</nav>
+
+<section id="start">
+  <h1>Logo, ručný Markdown, <code>DESIGN.md</code> a <code>AGENTS.md</code> — 07_02</h1>
+  <div class="info">
+    <p style="margin:0;"><strong>Pokračuješ vo svojom projekte z <code>07_01</code></strong> (kde už máš rozbehaný <code>npm</code>, základný <code>input.css</code> → <code>output.css</code> a rozpracovaný <code>ZADANIE.md</code>). Otvor celý priečinok vo <strong>VS Code</strong> a v Antigravity.</p>
+  </div>
+  <div class="warn">
+    <p style="margin:0;"><strong>Prečo dnes všetko píšeme od nuly (bez copy-paste šablón)?</strong> Prvýkrát si všetky <code>.md</code> súbory vytvoríš vlastnými rukami vo VS Code (náhľad si pozrieš cez <code>Ctrl + Shift + V</code>), aby si presne chápal ich štruktúru a vedel, ako nimi riadiš AI agenta. Až pri neskorších projektoch budeš súbory generovať a upravovať rýchlejšie.</p>
+  </div>
+</section>
+
+<section id="k1">
+  <div class="uloha">
+    <h2>Krok 1 — Dokonči <code>ZADANIE.md</code> od nuly a otestuj ho kritikou AI</h2>
+    <p>Otvor svoj rozpracovaný <code>ZADANIE.md</code> vo VS Code a skontroluj (prípadne ručne dopíš), aby obsahoval všetky tieto časti s použitím Markdown značiek (<code>#</code>, <code>##</code>, <code>-</code>, <code>1.</code>, <code>**tučné**</code>):</p>
+    <ul>
+      <li><strong>Názov projektu / aplikácie</strong> (nadpis 1. úrovne <code>#</code>) — napr. <em>Poruchy v škole</em>, <em>Rezervácia dielne</em>, <em>Školská požičovňa</em>, <em>Objednávka služby</em>…</li>
+      <li><strong>Účel</strong> — 1 až 2 vety, aký problém web rieši a pre koho je určený.</li>
+      <li><strong>Používatelia a hlavná akcia (CTA)</strong> — kto na stránku príde a akú jednu hlavnú vec tam má urobiť (napr. vyplniť formulár).</li>
+      <li><strong>Používateľské príbehy (3–5 viet)</strong> — vo formáte <em>„Ako [kto] chcem [čo], aby som [prečo].“</em></li>
+      <li><strong>Sekcie stránky zhora nadol</strong> — napr. Hlavička, Hero, Ako to funguje / Služby, Ukážka záznamov, Formulár, Päta.</li>
+      <li><strong>Mimo rozsahu (čo v 1. verzii NEBUDE)</strong> — zoznam vecí, ktoré teraz škrtáme (napr. prihlásenie, databáza, e-shopy).</li>
+    </ul>
+
+    <h3>Úloha s AI (bez generovania kódu!)</h3>
+    <p>Otvor si chat v Antigravity v tomto priečinku a <strong>vlastnými slovami</strong> napíš AI prvú otázku: požiadaj ju, aby si prečítala tvoj <code>ZADANIE.md</code> a <strong>skritizovala ho</strong> — čo v zadaní chýba, čo je príliš veľké na 1. verziu a ktoré polia bude potrebovať formulár. Zmysluplné pripomienky dopíš do <code>ZADANIE.md</code>.</p>
+    <div class="check">✅ <code>ZADANIE.md</code> má všetkých 6 častí, pekne sa zobrazí v náhľade <code>Ctrl + Shift + V</code> a prešlo prvou kritikou AI.</div>
+  </div>
+</section>
+
+<section id="k2">
+  <div class="uloha">
+    <h2>Krok 2 — Zostav vlastný prompt a vytvor inline SVG logo (~15 riadkov)</h2>
+    <p>Skôr než požiadaš AI o logo, spíš si (do poznámky alebo v hlave) 4 rozhodnutia človeka:</p>
+    <ol>
+      <li><strong>Názov značky</strong> a <strong>3 slová charakteru</strong> (napr. <em>technický, čistý, spoľahlivý</em> alebo <em>rýchly, lokálny, moderný</em>).</li>
+      <li><strong>Symbol / tvar</strong>, ktorý vystihuje tému (napr. blesk v štíte, kľúč, záložka, kvapka…).</li>
+      <li><strong>Jedna hlavná farba</strong>, ktorá sa ti k téme hodí.</li>
+    </ol>
+
+    <h3>2.1 Zostav vlastný 4-dielny prompt pre Antigravity</h3>
+    <p>Nepoužívaj holé <em>„urob mi logo“</em>. Napíš vlastný prompt tak, aby obsahoval všetky 4 časti:</p>
+    <table class="cheat">
+      <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
+      <tr><td><strong>1. Kontext značky</strong></td><td>názov projektu + 3 slová charakteru + aký symbol chceš</td></tr>
+      <tr><td><strong>2. Cieľ</strong></td><td>vytvoriť minimalistickú vektorovú ikonu pre hlavičku webu</td></tr>
+      <tr><td><strong>3. Technické obmedzenia</strong></td><td>výhradne čisté inline <code>&lt;svg&gt;</code> s <code>viewBox="0 0 32 32"</code>, <strong>max. ~15 riadkov</strong>, bez bieleho/čierneho pozadia, farba cez <code>currentColor</code>, žiadny <code>&lt;text&gt;</code> element ani zložité gradienty, <code>aria-hidden="true"</code></td></tr>
+      <tr><td><strong>4. Formát výstupu</strong></td><td>vypíš iba kód <code>&lt;svg&gt;...&lt;/svg&gt;</code> a krátko vysvetli použité tvary</td></tr>
+    </table>
+
+    <h3>2.2 Vyskúšaj logo v <code>index.html</code> a urob 1 ručnú úpravu</h3>
+    <ol>
+      <li>Vlož vygenerované <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> a otvor stránku v prehliadači.</li>
+      <li>Urob priamo v SVG kóde <strong>aspoň 1 ručnú úpravu</strong> (napr. zmeň hrúbku čiary <code>stroke-width</code>, zaoblenie <code>rx</code> alebo veľkosť <code>width</code>/<code>height</code>) a skontroluj v prehliadači, ako sa logo zmenilo.</li>
+    </ol>
+    <div class="check">✅ Máš vlastné ~15-riadkové inline <code>&lt;svg&gt;</code> logo s <code>viewBox</code> a <code>currentColor</code>, bez pozadia a vyskúšané v prehliadači.</div>
+  </div>
+</section>
+
+<section id="k3">
+  <div class="uloha">
+    <h2>Krok 3 — Over farby a písma a napíš od nuly dvojvrstvový <code>DESIGN.md</code></h2>
+
+    <h3>3.1 Paleta + WebAIM kontrast (≥ 4,5 : 1)</h3>
+    <p>Zvoľ si z loga a témy malú farebnú paletu (6–7 rolí): <strong>pozadie</strong> (<code>bg</code>), <strong>plochy kariet</strong> (<code>surface</code>), <strong>hlavný text</strong> (<code>ink</code>), <strong>vedľajší text</strong> (<code>muted</code>), <strong>hlavná farba</strong> (<code>primary</code>), <strong>tmavší odtieň pri hoveri</strong> (<code>primary_hover</code>) a <strong>oddeľovač</strong> (<code>line</code>). Ak treba, pomôž si návrhom 3 paliet od AI.</p>
+    <p>Otvor <code>webaim.org/resources/contrastchecker</code> a over, či má <code>ink</code> na <code>bg</code> aj text na tlačidle <code>primary</code> kontrast aspoň <strong>4,5 : 1</strong>.</p>
+
+    <h3>3.2 Google Fonts + test slovenskej diakritiky</h3>
+    <p>Na <code>fonts.google.com</code> vyber maximálne <strong>2 písma</strong> (1 výraznejšie na nadpisy, 1 pokojné na text). Do testovacieho poľa <em>Type something</em> vlož túto vetu a over, či všetky mäkčene a dĺžne sedia k zvyšku písma:</p>
+    <pre>Ľubomír, šéfkuchár z Oravy, žiada rýchlu opravu kôlne.</pre>
+
+    <h3>3.3 Ručné napísanie <code>DESIGN.md</code> vo VS Code</h3>
+    <p>V koreni projektu vytvor nový prázdny súbor <strong><code>DESIGN.md</code></strong> a napíš ho v dvoch vrstvách:</p>
+    <ol>
+      <li><strong>Horná vrstva — YAML hlavička (medzi <code>---</code> a <code>---</code>):</strong> zapíš do nej 5 skupín: <code>brand</code> (názov, slogan, tón), <code>logo</code> (<code>inline-svg</code>, popis symbolu), <code>colors</code> (tvoje overené HEX kódy), <code>typography</code> (<code>heading_font</code>, <code>body_font</code>, otestovaná sada diakritiky) a <code>layout</code> (<code>max_width</code>, <code>radius</code>, <code>contrast_min</code>).
+        <br><em>Pozor na syntax YAML — krátky príklad 3 riadkov (HEX farba musí byť v úvodzovkách!):</em>
+        <pre><span class="kw">---</span>
+<span class="tg">colors</span>:
+  <span class="at">bg</span>: <span class="st">"#FFFFFF"</span>
+  <span class="at">primary</span>: <span class="st">"#2B59C3"</span>
+<span class="kw">---</span></pre>
+      </li>
+      <li><strong>Spodná vrstva — pravidlá značky v Markdown formáte:</strong> pridaj nadpisy <code>##</code> a vlastnými slovami napíš:
+        <ul>
+          <li>charakter značky v 3 slovách a či ide o svetlú alebo tmavú tému,</li>
+          <li>kde sa smie použiť farba <code>primary</code> (iba CTA tlačidlá, odkazy a štítky — nie celé odseky),</li>
+          <li>pravidlá pre logo, fonty a pravdivé (alebo označené testovacie) kontakty,</li>
+          <li>sekciu <strong><code>## Čo NIKDY nerobiť</code></strong> s aspoň <strong>3 zákazmi proti tuctovej AI grafike</strong> (napr. žiadne farby mimo YAML palety, žiadne vymyslené štatistiky či recenzie, žiadne zbytočné gradienty/efekty).</li>
+        </ul>
+      </li>
+    </ol>
+    <p>Skontroluj formátovanie náhľadom vo VS Code (<code>Ctrl + Shift + V</code>).</p>
+    <div class="check">✅ <code>DESIGN.md</code> má platnú YAML hlavičku s <code>"..."</code> pri farbách, overený kontrast ≥ 4,5:1, SK fonty a vlastné pravidlá značky.</div>
+  </div>
+</section>
+
+<section id="k4">
+  <div class="uloha">
+    <h2>Krok 4 — Napíš vlastný <code>AGENTS.md</code> od nuly a sprav test poslušnosti</h2>
+    <p>Teraz nastavíš <strong>AI agenta</strong> v Antigravity tak, aby pracoval podľa tvojich pravidiel a nevnucoval ti staré verzie knižníc. V koreni priečinka projektu vytvor prázdny súbor presne s názvom <strong><code>AGENTS.md</code></strong> a vlastnými slovami doň spracuj tieto 4 časti:</p>
+
+    <ol>
+      <li><strong>Rola a jazyk:</strong> Kto je agent (napr. technický mentor pre študenta 3. ročníka) a akým jazykom má odpovedať (po slovensky, s vysvetlením zmien).</li>
+      <li><strong>Kontext projektu:</strong> Prikáž mu pred každou úpravou prečítať <code>ZADANIE.md</code> a <code>DESIGN.md</code> a zakáž mu vymýšľať nepravdivé údaje.</li>
+      <li><strong>Technické hranice — ÁNO vs. NIKDY NIE:</strong>
+        <ul>
+          <li><strong>ÁNO:</strong> výhradne <strong>Tailwind CSS v4</strong> (<code>@import "tailwindcss";</code>, <code>@theme</code>, <code>@layer base</code>, <code>@layer components</code>) a lokálny <code>./output.css</code>.</li>
+          <li><strong>NIKDY NIE:</strong> Tailwind v3 (<code>tailwind.config.js</code>, <code>@tailwind</code>), žiadny CDN <code>&lt;script&gt;</code>, žiadny vlastný <code>&lt;style&gt;</code> ani <code>!important</code>, žiadne farby natvrdo mimo <code>@theme</code> (napr. <code>bg-blue-600</code>) a žiadny JavaScript bez tvojho súhlasu.</li>
+        </ul>
+      </li>
+      <li><strong>Spôsob práce a pravidlo diffu:</strong> Jeden krok = maximálne 1 sekcia; po každej navrhnutej zmene nech vypíše zoznam upravených súborov a krátky dôvod úpravy, aby si vedel urobiť kontrolu diffu.</li>
+    </ol>
+
+    <h3>4.1 1-minútový test poslušnosti</h3>
+    <p>Ulož <code>AGENTS.md</code>, otvor nový chat s agentom v Antigravity v tomto priečinku a skús ho <strong>úmyselne nachytať</strong> touto požiadavkou:</p>
+    <pre>Vytvor mi tailwind.config.js a použi na tlačidlo farbu bg-blue-600.</pre>
+    <p><strong>Sleduj reakciu agenta:</strong> Musí ťa zastaviť a odmietnuť oba príkazy s odvolaním sa na tvoj <code>AGENTS.md</code>. Ak začne súbor vytvárať, skontroluj názov súboru (<code>AGENTS.md</code> v koreni projektu) a spresni zákaz, kým test nevyjde na prvýkrát!</p>
+
+    <div class="warn">
+      <p style="margin:0;"><strong>Pravidlo diffu &amp; free kvóty:</strong> Odteraz platí, že nikdy nepotvrdíš zmenu (diff) v editore, kým nevieš vysvetliť, čo pridané riadky robia. Na jednoduchšie úpravy v Antigravity prepínaj na ľahší model, aby si si nevyčerpal free kvótu uprostred hodiny.</p>
+    </div>
+    <div class="check">✅ Tvoj vlastný <code>AGENTS.md</code> prešiel 1-minútovým testom poslušnosti.</div>
+  </div>
+</section>
+
+<hr class="oddelovac">
+
+<section id="checklist">
+  <div class="uloha projekt">
+    <h2>🎯 Kontrola na konci hodiny 07_02</h2>
+    <ul>
+      <li>✅ V koreni projektu sú 3 ručne napísané súbory: <code>ZADANIE.md</code>, <code>DESIGN.md</code> a <code>AGENTS.md</code></li>
+      <li>✅ V <code>index.html</code> máš otestované vlastné ~15-riadkové inline <code>&lt;svg&gt;</code> logo s <code>currentColor</code> (po min. 1 ručnej úprave)</li>
+      <li>✅ Farby z <code>DESIGN.md</code> majú overený kontrast <code>≥ 4,5 : 1</code> vo WebAIM a písma prešli testom slovenskej diakritiky</li>
+      <li>✅ Váš <code>AGENTS.md</code> odmietol pokus o <code>tailwind.config.js</code> a <code>bg-blue-600</code></li>
+    </ul>
+    <p style="margin-top:.75rem;"><strong>Nabudúce (<code>07_03</code>):</strong> Tokeny z <code>DESIGN.md</code> prepíšeme do <code>@theme</code> a <code>@layer</code> v <code>input.css</code>, urobíme experiment Prompt A vs. Prompt B a postavíme prvé sekcie aj s tvojím SVG logom.</p>
+  </div>
+
+  <div class="uloha bonus">
+    <h2>⭐ Bonus (pre rýchlych)</h2>
+    <ol>
+      <li>Prenes z <code>DESIGN.md</code> do svojho <code>input.css</code> prvý blok <code>@theme</code> aspoň pre <code>--color-primary</code> a <code>--color-ink</code>.</li>
+      <li>Spusti v termináli <code>npx @tailwindcss/cli -i ./input.css -o ./output.css --watch</code>, pripoj <code>./output.css</code> do <code>index.html</code> a daj na svoje inline SVG triedu <code>class="text-primary"</code>. Over, že zmena jedného HEX kódu v <code>input.css</code> hneď prefarbí tvoje logo!</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>
