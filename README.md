@@ -19,8 +19,9 @@
 # 06 Téma - Node.js
 - [06_01_nodejs_uvod_studenti.html](https://danakozakova.github.io/SS_TIR_IIIC/06_01_nodejs_uvod_studenti.html)
 - [06_02_tailwind_instalacia_studenti.html](https://danakozakova.github.io/SS_TIR_IIIC/06_02_tailwind_instalacia_studenti.html)
-- [06_03_web_s_ai_studenti.htm](https://danakozakova.github.io/SS_TIR_IIIC/06_03_web_s_ai_studenti.html)
-- 
+
+# 07 Téma - Web a AI
+- [07_02_logo_md_agent_zadanie.html](https://danakozakova.github.io/SS_TIR_IIIC/07_02_logo_md_agent_zadanie.html)
 - 
 
   
