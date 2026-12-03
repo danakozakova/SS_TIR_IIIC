@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulár, Code Review, build a GitHub Pages — zadania</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .5rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+nav a:hover { background: #312e81; color: white; }
+section { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+p  { margin-bottom: .85rem; }
+ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+li { margin-bottom: .5rem; }
+code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre  { background: #0f172a; color: #7dd3fc; padding: 1.4rem 1.8rem; border-radius: .75rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .92rem; overflow-x: auto; margin: 1rem 0 1.5rem; line-height: 1.7; white-space: pre-wrap; }
+pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac; } pre .tg { color: #60a5fa; } pre .kw { color: #c084fc; } pre .fill { color: #f472b6; font-weight: bold; }
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin-bottom: 1.5rem; }
+.uloha h2 { margin: 0 0 .5rem; color: #1e40af; font-size: 1.15rem; }
+.uloha p, .uloha li { margin: .25rem 0; color: #374151; }
+.projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+.projekt h2 { color: #15803d; }
+.bonus   { border-left: 4px solid #a855f7; background: #fdf4ff; }
+.bonus h2 { color: #7e22ce; }
+.check { background: #f0fdf4; border-left: 4px solid #22c55e; padding: .6rem 1.2rem; border-radius: 0 .4rem .4rem 0; margin: .5rem 0; font-size: .95rem; }
+.cheat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; background: white; }
+.cheat th { background: #312e81; color: white; padding: .65rem 1rem; text-align: left; }
+.cheat td { padding: .55rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.oddelovac { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>Kvalita, build &amp; GitHub</strong>
+  <a href="#k1">1 Formulár</a>
+  <a href="#k2">2 DevTools</a>
+  <a href="#k3">3 AI Audit</a>
+  <a href="#k4">4 Build</a>
+  <a href="#k5">5 Git &amp; GitHub</a>
+  <a href="#k6">6 Obhajoba</a>
+  <a href="#odovzdanie">Odovzdanie</a>
+</nav>
+
+<section id="start">
+  <h1>Formulár, Code Review, produkčný build a GitHub Pages — 07_04</h1>
+  <div class="info">
+    <p style="margin:0;"><strong>Pokračuješ v projekte z 07_03.</strong> Otvor ho vo VS Code, v <code>cmd</code> (priamo z priečinka projektu) spusti <code>npm run dev</code> a otvor <code>index.html</code> v prehliadači.</p>
+  </div>
+</section>
+
+<section id="k1">
+  <div class="uloha">
+    <h2>Krok 1 — Doplň ukážku záznamov, formulár pre TypeScript a pätu</h2>
+
+    <h3>1.1 Rozšír <code>input.css</code> o stavové odznaky</h3>
+    <p>Do sekcie <code>@layer components</code> v <code>input.css</code> pridaj pod <code>.badge</code> varianty pre 3 stavy záznamov:</p>
+    <pre>  .badge-new      { <span class="kw">@apply</span> bg-amber-100 text-amber-900; }
+  .badge-progress { <span class="kw">@apply</span> bg-blue-100 text-primary-dark; }
+  .badge-done     { <span class="kw">@apply</span> bg-ok-soft text-ok; }</pre>
+
+    <h3>1.2 Sekcia posledných záznamov (<code>#nahlasky</code>) + Formulár (<code>#formular</code>)</h3>
+    <p><strong>Prompt pre AI — ukážka záznamov + formulár:</strong></p>
+    <pre>Kontext: Pokračujem na Tailwind v4 projekte "<span class="fill">[názov]</span>".
+Mám v input.css triedy: container-x, card, btn, label, field, field-error, badge, badge-new, badge-progress, badge-done, bg-surface, border-line, text-muted, text-primary.
+Úloha 1: Vytvor sekciu id="nahlasky" s 3 statickými ukážkovými kartami záznamov (v mriežke md:grid-cols-3 gap-6), každá používa .card a jeden zo stavov .badge-new / .badge-progress / .badge-done.
+Úloha 2: Vytvor sekciu id="formular" (md:grid-cols-[.8fr_1.2fr] gap-10): vľavo nadpis a krátke vysvetlenie, vpravo &lt;form id="ticket-form" class="card space-y-5" novalidate&gt; s týmito poľami z ZADANIE.md:
+<span class="fill">[napr. title (text), category (select so 4 možnosťami), room (text), description (textarea), email (email)]</span>
+Požiadavky na formulár:
+- každé pole má spárovaný &lt;label for="..." class="label"&gt;, sémantické id a name, triedu class="field" a pod ním &lt;p class="field-error" data-error-for="..."&gt;&lt;/p&gt;
+- tlačidlo &lt;button type="submit" class="btn w-full"&gt;Odoslať&lt;/button&gt;
+- pod tlačidlom &lt;p id="form-msg" class="text-sm font-semibold" role="status" aria-live="polite"&gt;&lt;/p&gt;
+Obmedzenia: len Tailwind v4 triedy, žiadny CDN, žiadny &lt;style&gt;, žiadny JavaScript (logiku dopíšeme v TC5 TypeScript).
+Výstup: iba kód týchto dvoch &lt;section&gt; blokov.</pre>
+
+    <h3>1.3 Päta (<code>&lt;footer&gt;</code>)</h3>
+    <p>Pod <code>&lt;/main&gt;</code> doplň (buď ručne alebo krátkym promptom) pätu s názvom aplikácie, rokom 2026, poznámkou <em>školský projekt</em> a odkazom späť hore.</p>
+
+    <div class="info"><p style="margin:0;">Formulár zatiaľ po kliknutí na <em>Odoslať</em> dáta nikam nepošle — presne na tieto <code>id</code> a <code>name</code> ho napojíme v <strong>TC5 (TypeScript)</strong>.</p></div>
+    <div class="check">✅ Celá verejná stránka je kompletná (hlavička, hero, kroky, záznamy, formulár, päta).</div>
+  </div>
+</section>
+
+<section id="k2">
+  <div class="uloha">
+    <h2>Krok 2 — Testovanie v DevTools (375 / 768 / 1280 px)</h2>
+    <p>Stlač v prehliadači <strong>F12</strong> → zapni ikonu mobilu (<strong>Ctrl + Shift + M</strong>) a over tieto 3 šírky:</p>
+    <ul>
+      <li><strong>375 px (mobil):</strong> žiadny spodný horizontálny posuvník, polia formulára nie sú orezané, karty sú pod sebou.</li>
+      <li><strong>768 px (tablet):</strong> plynulý prechod mriežok, hlavička sa neprekrýva.</li>
+      <li><strong>1280 px (PC):</strong> obsah drží šírku v <code>container-x</code>, dobré medzery medzi sekciami.</li>
+    </ul>
+    <p>Ak narazíš na chybu vzhľadu, nežiadaj AI „oprav všetko“, ale použi <strong>štruktúrované hlásenie chyby</strong>:</p>
+    <pre>Čo som spravil: <span class="fill">[napr. otvoril som stránku na šírke 375 px]</span>
+Čo sa stalo: <span class="fill">[napr. formulár preteká doprava a vznikol horizontálny scrollbar]</span>
+Čo som čakal: <span class="fill">[napr. na mobile 1 stĺpec na celú šírku displeja]</span>
+Relevantný výrez HTML/CSS:
+<span class="fill">[vlož len problémovú sekciu]</span></pre>
+    <div class="check">✅ Stránka prešla kontrolou na šírkach 375 px, 768 px aj 1280 px bez horizontálneho posuvníka.</div>
+  </div>
+</section>
+
+<section id="k3">
+  <div class="uloha">
+    <h2>Krok 3 — AI Code Review a audit prístupnosti</h2>
+    <p>Požiadaj AI o kontrolu kódu (<strong>zatiaľ bez prepisovania</strong>):</p>
+    <pre>Prejdi tento môj HTML a input.css ako prísny senior code reviewer.
+Nájdi:
+1. Zbytočné, duplicitné triedy alebo farby napísané natvrdo mimo @theme (napr. bg-blue-600 namiesto bg-primary).
+2. Chyby prístupnosti a sémantiky (chýbajúce label for, alt, aria-label, viac ako jeden h1, chýbajúci :focus-visible).
+3. Zvyškový CDN &lt;script&gt;, vlastný &lt;style&gt;, !important alebo JavaScript.
+Vypíš konkrétne nálezy v krátkych bodoch. Kód zatiaľ nemeň.</pre>
+    <p>Prečítaj si každú pripomienku AI: <strong>over</strong>, čo je skutočná chyba a čo je zbytočný výmysel, chyby oprav v kóde a aspoň jeden nález zapíš do <code>AI-DENNIK.md</code>.</p>
+    <div class="check">✅ Kód je prečistený a máš druhý záznam v <code>AI-DENNIK.md</code>.</div>
+  </div>
+</section>
+
+<section id="k4">
+  <div class="uloha">
+    <h2>Krok 4 — Produkčný build (<code>npm run build</code>) a porovnanie veľkosti</h2>
+    <ol>
+      <li>V <code>cmd</code> zastav bežiaci watch (<strong>Ctrl + C</strong>).</li>
+      <li>Pozri si aktuálnu veľkosť súboru <code>output.css</code> príkazom <code>dir output.css</code>.</li>
+      <li>Spusti produkčný build s minifikáciou:
+        <pre>npm run build</pre>
+      </li>
+      <li>Znova spusti <code>dir output.css</code> a porovnaj veľkosť (minifikovaný CSS je citeľne menší, bez zbytočných medzier a komentárov).</li>
+    </ol>
+    <table class="cheat">
+      <tr><th>Čo posielame / ukladáme</th><th>Súbory</th></tr>
+      <tr><td><strong>Na web (prehliadaču stačí)</strong></td><td><code>index.html</code>, <code>output.css</code> (+ prípadné obrázky)</td></tr>
+      <tr><td><strong>Do Gitu (zdrojový kód projektu)</strong></td><td>všetky vlastné súbory vrátane <code>input.css</code>, <code>output.css</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>*.md</code>, <code>.gitignore</code></td></tr>
+      <tr><td><strong>NIKDY do Gitu ani do ZIPu</strong></td><td><code>node_modules/</code>, <code>.env</code></td></tr>
+    </table>
+    <div class="check">✅ Spustil si <code>npm run build</code> bez chýb a videl si menšiu veľkosť <code>output.css</code>.</div>
+  </div>
+</section>
+
+<section id="k5">
+  <div class="uloha">
+    <h2>Krok 5 — <code>.gitignore</code>, <code>README.md</code>, GitHub a GitHub Pages</h2>
+
+    <h3>5.1 Vytvor <code>.gitignore</code> (pred prvým <code>git add</code>!)</h3>
+    <pre>node_modules/
+.env
+.DS_Store</pre>
+
+    <h3>5.2 Vytvor <code>README.md</code> (pomôž si týmto promptom)</h3>
+    <pre>Napíš stručný README.md po slovensky pre školský projekt "<span class="fill">[názov]</span>".
+Technológie: HTML5, Tailwind CSS v4 (CLI), Node.js/npm.
+Zahrň: krátky popis účelu, príkazy na spustenie (npm install, npm run dev, npm run build), štruktúru priečinka a miesto na odkaz na živú stránku. Nevymýšľaj funkcie, ktoré tam nie sú.</pre>
+
+    <h3>5.3 Príkazy pre Git a GitHub</h3>
+    <p>Na GitHube si založ nový prázdny repozitár (bez README a bez .gitignore, tie už máš) a nahraj projekt:</p>
+    <pre>git --version
+git init
+git branch -M main
+git status
+<span class="cm"># STOP! Over v git status, že tam NIE JE node_modules/ !</span>
+git add .
+git commit -m "Prvá verzia mini-appky: Tailwind v4 + dizajn systém"
+git remote add origin https://github.com/<span class="fill">&lt;tvoje-meno&gt;/&lt;projekt&gt;</span>.git
+git push -u origin main</pre>
+    <p>Ak commit robíš na PC prvýkrát a Git si pýta meno a e-mail: <code>git config --global user.name "Meno"</code> a <code>git config --global user.email "email@skola.sk"</code>. <em>(Ak máš v projekte aj priečinok <code>img/</code> s obrázkami, v Gite sa nahrá spolu s ostatnými súbormi.)</em></p>
+
+    <h3>5.4 Zapnutie GitHub Pages</h3>
+    <ol>
+      <li>Na GitHube v tvojom repozitári otvor <strong>Settings → Pages</strong>.</li>
+      <li>V časti <strong>Build and deployment / Source</strong> vyber <strong>Deploy from a branch</strong>.</li>
+      <li>Vyber vetvu <strong><code>main</code></strong> a priečinok <strong><code>/ (root)</code></strong> → klikni <strong>Save</strong>.</li>
+      <li>Po chvíli (1–2 min) sa hore zobrazí tvoja živá adresa: <code>https://&lt;tvoje-meno&gt;.github.io/&lt;projekt&gt;/</code>. Doplň ju do svojho <code>README.md</code>.</li>
+    </ol>
+
+    <div class="warn">
+      <p><strong>🛟 Plán B (ak na školskom PC nie je nainštalovaný <code>git</code> alebo nefunguje prihlásenie na GitHub):</strong></p>
+      <ol style="margin-bottom:0;">
+        <li>Aj tak vytvor <code>.gitignore</code> a <code>README.md</code> a spusti <code>npm run build</code>.</li>
+        <li>Sprav si v prieskumníkovi čistú kópiu projektu alebo ZIP <strong>BEZ priečinka <code>node_modules</code></strong> a nahraj ju do zdieľaného priečinka (alebo nahraj súbory priamo cez webové rozhranie GitHubu).</li>
+        <li>Vyskúšaj si na kópii projektu (kde chýba <code>node_modules</code>), že príkaz <code>npm install</code> všetky balíky za pár sekúnd znova stiahne z <code>package-lock.json</code>.</li>
+      </ol>
+    </div>
+    <div class="check">✅ Projekt má <code>.gitignore</code>, <code>README.md</code>, beží na GitHub Pages a je uložený na GitHube (alebo odovzdaný čistý bez <code>node_modules/</code> podľa Plánu B).</div>
+  </div>
+</section>
+
+<section id="k6">
+  <div class="uloha">
+    <h2>Krok 6 — Príprava na 30-sekundovú ústnu obhajobu</h2>
+    <p>Prejdi si kód pred odovzdaním a uisti sa, že vieš vlastnými slovami odpovedať na každú z týchto otázok:</p>
+    <ul>
+      <li>Kde meníš hlavnú farbu aplikácie na jednom mieste a ako z toho vznikne trieda <code>bg-primary</code>?</li>
+      <li>Ako funguje kaskáda pri <code>class="btn h-10 px-4 text-sm"</code> bez <code>!important</code>?</li>
+      <li>Prečo má každé pole vo formulári <code>&lt;label for&gt;</code>, <code>id</code> a <code>name</code>?</li>
+      <li>Aký je rozdiel medzi <code>npm run dev</code> a <code>npm run build</code>?</li>
+      <li>Prečo sme <code>node_modules/</code> vylúčili cez <code>.gitignore</code>?</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="oddelovac">
+
+<section id="odovzdanie">
+  <div class="uloha projekt">
+    <h2>🎯 Finálny checklist pred odovzdaním</h2>
+    <ul>
+      <li>✅ Verejný frontend má: sticky hlavičku, Hero, Ako to funguje, ukážku záznamov so stavovými <code>.badge-*</code>, prístupný formulár (<code>id</code>/<code>name</code>/<code>&lt;label&gt;</code>) a pätu</li>
+      <li>✅ V <code>&lt;head&gt;</code> je iba lokálny <code>./output.css</code> (žiadny CDN skript, žiadny <code>&lt;style&gt;</code>, žiadny JS)</li>
+      <li>✅ Stránka je otestovaná v DevTools na <code>375 px</code>, <code>768 px</code> a <code>1280 px</code> bez horizontálneho scrollbaru</li>
+      <li>✅ Prebehol AI Code Review a <code>npm run build</code> (minifikovaný <code>output.css</code>)</li>
+      <li>✅ V projekte sú <code>ZADANIE.md</code>, <code>DESIGN.md</code>, <code>AI-DENNIK.md</code>, <code>README.md</code>, <code>.gitignore</code></li>
+      <li>✅ Repozitár na GitHube + živá URL na GitHub Pages (alebo odovzdaný ZIP podľa Plánu B) <strong>neobsahuje <code>node_modules/</code></strong></li>
+    </ul>
+  </div>
+
+  <div class="uloha bonus">
+    <h2>⭐ Bonus (pre najrýchlejších)</h2>
+    <ol>
+      <li>Doplň do <code>&lt;head&gt;</code> kvalitnú hlavičku pre zdieľanie a vyhľadávače: <code>&lt;meta name="description" ...&gt;</code>, <code>og:title</code>, <code>og:description</code>.</li>
+      <li>V DevTools spusti kartu <strong>Lighthouse</strong> (Accessibility &amp; SEO) a oprav prípadné upozornenia (napr. kontrast odznaku alebo popis tlačidla).</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>

@@ -3,3 +3,5 @@
 04_vylepsenia_vizitky_cheatsheet.html
 04_vylepsenia_vizitky_zadanie.html
 07_02_logo_md_agent_zadanie.html
+07_03_web_s_ai_zadanie.html
+07_04_web_kvalita_git_zadanie.html

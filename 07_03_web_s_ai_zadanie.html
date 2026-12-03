@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dizajnový systém v Tailwind v4 a práca s AI — zadania</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .5rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+nav a:hover { background: #312e81; color: white; }
+section { max-width: 960px; margin: 0 auto; padding: 2.5rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+p  { margin-bottom: .85rem; }
+ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+li { margin-bottom: .5rem; }
+code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre  { background: #0f172a; color: #7dd3fc; padding: 1.4rem 1.8rem; border-radius: .75rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .92rem; overflow-x: auto; margin: 1rem 0 1.5rem; line-height: 1.7; white-space: pre-wrap; }
+pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac; } pre .tg { color: #60a5fa; } pre .kw { color: #c084fc; } pre .fill { color: #f472b6; font-weight: bold; }
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin-bottom: 1.5rem; }
+.uloha h2 { margin: 0 0 .5rem; color: #1e40af; font-size: 1.15rem; }
+.uloha p, .uloha li { margin: .25rem 0; color: #374151; }
+.projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+.projekt h2 { color: #15803d; }
+.bonus   { border-left: 4px solid #a855f7; background: #fdf4ff; }
+.bonus h2 { color: #7e22ce; }
+.check { background: #f0fdf4; border-left: 4px solid #22c55e; padding: .6rem 1.2rem; border-radius: 0 .4rem .4rem 0; margin: .5rem 0; font-size: .95rem; }
+.cheat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; background: white; }
+.cheat th { background: #312e81; color: white; padding: .65rem 1rem; text-align: left; }
+.cheat td { padding: .55rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.oddelovac { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>Dizajnový systém &amp; AI</strong>
+  <a href="#k1">1 Setup</a>
+  <a href="#k2">2 Zadanie &amp; Dizajn</a>
+  <a href="#k3">3 input.css</a>
+  <a href="#k4">4 Prompt A vs B</a>
+  <a href="#k5">5 Sekcie</a>
+  <a href="#k6">6 AI-denník</a>
+  <a href="#checklist">Kontrola</a>
+</nav>
+
+<section id="start">
+  <h1>Dizajnový systém v Tailwind v4 a práca s AI — 07_03</h1>
+  <div class="info">
+    <p style="margin:0;"><strong>Cieľ bloku (07_01 až 07_04):</strong> Postavíš verejný frontend malej webovej aplikácie nad vlastným dizajnovým systémom v Tailwind CSS v4. V <strong>TC5 (TypeScript)</strong> na tieto isté polia pripojíš logiku — preto píšeme čistý, premyslený kód, ktorému rozumieš.</p>
+  </div>
+</section>
+
+<section id="k1">
+  <div class="uloha">
+    <h2>Krok 1 — Setup projektu a skripty v <code>package.json</code></h2>
+    <p>Založ si čistý priečinok pre svoj projekt (napr. <code>moja-appka</code>), otvor v ňom <code>cmd</code> priamo z adresného riadka Prieskumníka Windows (bez <code>mkdir</code> a <code>cd</code>) a spusti prvé dva príkazy:</p>
+    <pre>npm init -y
+npm install tailwindcss @tailwindcss/cli</pre>
+    <p>Otvor priečinok vo VS Code. V <code>package.json</code> uprav sekciu <code>"scripts"</code> tak, aby si nemusel písať dlhý príkaz zakaždým:</p>
+    <pre>  <span class="st">"scripts"</span>: {
+    <span class="st">"dev"</span>: <span class="st">"tailwindcss -i ./input.css -o ./output.css --watch"</span>,
+    <span class="st">"build"</span>: <span class="st">"tailwindcss -i ./input.css -o ./output.css --minify"</span>
+  },</pre>
+    <p><em>Pozor na čiarky v JSON!</em> Ak je po bloku <code>"scripts"</code> ďalší riadok (napr. <code>"keywords"</code>), za zatváracou <code>}</code> musí byť čiarka.</p>
+    <div class="check">✅ Odteraz pri práci spúšťaš iba <code>npm run dev</code> (keď už bude existovať <code>input.css</code>). Vo vnútri <code>scripts</code> netreba písať <code>npx</code>, lebo npm automaticky nájde nástroj v <code>node_modules/.bin</code>.</div>
+  </div>
+</section>
+
+<section id="k2">
+  <div class="uloha">
+    <h2>Krok 2 — Vyber aplikáciu, napíš <code>ZADANIE.md</code> a <code>DESIGN.md</code></h2>
+    <p>Vyber si <strong>jednu</strong> z tém (alebo vlastnú podobného rozsahu):</p>
+    <ol>
+      <li><strong>Nahlasovanie školských porúch</strong> (vzor učiteľa: <em>Poruchy v škole</em>)</li>
+      <li><strong>Rezervácia dielne / ihriska / učebne</strong></li>
+      <li><strong>Školská požičovňa techniky alebo kníh</strong></li>
+      <li><strong>Registrácia na školský turnaj / akciu</strong></li>
+      <li><strong>Bazár alebo evidencia učebníc</strong></li>
+      <li><strong>Objednávka služby s termínom</strong> (napr. umývanie áut / oprava bicyklov po vzore <code>carfresh.sk</code>)</li>
+    </ol>
+
+    <h3>2.1 Vytvor súbor <code>ZADANIE.md</code></h3>
+    <pre><span class="kw"># Názov mojej aplikácie</span>
+
+<span class="kw">## Účel</span>
+<span class="fill">#####</span> (1–2 vety: čo aplikácia rieši a pre koho)
+
+<span class="kw">## Používatelia</span>
+- Návštevník: <span class="fill">#####</span>
+- Správca: <span class="fill">#####</span>
+
+<span class="kw">## User stories (3–5 viet)</span>
+1. Ako návštevník chcem <span class="fill">#####</span>, aby som <span class="fill">#####</span>.
+2. Ako návštevník chcem <span class="fill">#####</span>, aby som <span class="fill">#####</span>.
+3. Ako správca chcem <span class="fill">#####</span>, aby som <span class="fill">#####</span>.
+
+<span class="kw">## Údaje formulára</span>
+- <span class="fill">#####</span> (napr. názov, kategória, miestnosť/termín, popis, e-mail)
+
+<span class="kw">## Mimo rozsahu (v prvej verzii nebude)</span>
+- databáza a prihlásenie (príde neskôr), platby, JavaScript logika (doplníme v TC4/TC5 TypeScript)</pre>
+
+    <p><strong>Prompt pre AI — kritika zadania (AI ešte nepíše kód!):</strong></p>
+    <pre>Som študent strednej školy a navrhujem malú webovú aplikáciu.
+Najprv staviame iba verejný frontend (HTML + Tailwind CSS v4).
+Tu je moje ZADANIE.md:
+
+<span class="fill">[vlož obsah ZADANIE.md]</span>
+
+1. Čo som zabudol zadefinovať v údajoch alebo pre používateľa?
+2. Čo je príliš veľké na prvú verziu?
+3. Navrhni konkrétne zúženie na MVP. Odpovedz stručne v bodoch, zatiaľ nič neprogramuj.</pre>
+
+    <h3>2.2 Navrhni paletu, fonty a vytvor <code>DESIGN.md</code></h3>
+    <p><strong>Prompt pre AI — 3 farebné palety s kontrastom:</strong></p>
+    <pre>Navrhni 3 farebné palety pre webovú aplikáciu na tému: <span class="fill">[téma]</span>.
+Dojem: <span class="fill">[napr. čistý, dôveryhodný, technický]</span>.
+Pre každú paletu uveď hex kódy pre: ink (hlavný text), muted (vedľajší text), primary (tlačidlá a akcent), primary-dark (hover), surface (svetlé pozadie sekcií), line (okraje), danger (chyba), ok (úspech), ok-soft (svetlý podklad štítku).
+Uveď kontrastný pomer textu ink na bielom/surface pozadí a bieleho textu na primary (cieľ aspoň 4,5:1). Odpovedz tabuľkou, neprogramuj.</pre>
+
+    <p>Vyber si jednu paletu, over kontrast v <code>webaim.org/resources/contrastchecker</code> a vyber 2 fonty z <code>fonts.google.com</code> (napr. <em>Manrope</em> + <em>DM Sans</em>). <strong>Povinný test slovenskej diakritiky</strong> (priamo v ukážke na Google Fonts zadaj túto vetu):</p>
+    <pre>Ľubomír, šéfkuchár, čučoriedka, žaba, kôň, mäso — ĽŠČŤŽÝÁÍÉÚÄÔ</pre>
+
+    <p>Zapíš do súboru <code>DESIGN.md</code>:</p>
+    <pre><span class="kw"># Dizajn — &lt;názov projektu&gt;</span>
+
+- Hlavný text (ink): <span class="fill">#14213d</span>
+- Vedľajší text (muted): <span class="fill">#55607a</span>
+- Hlavná farba (primary / primary-dark): <span class="fill">#2b59c3 / #1f4299</span>
+- Pozadie sekcií (surface / line): <span class="fill">#f3f5f9 / #d5dbe8</span>
+- Stavy (danger / ok / ok-soft): <span class="fill">#b3261e / #1f7a46 / #dff3e7</span>
+- Písma (Google Fonts): <span class="fill">Manrope (nadpisy), DM Sans (text)</span>
+- Overený kontrast (WebAIM): <span class="fill">napr. 14.2:1 (ink), 6.5:1 (primary)</span></pre>
+    <div class="check">✅ Máš hotové <code>ZADANIE.md</code> aj <code>DESIGN.md</code> ešte predtým, než vznikne prvý riadok HTML.</div>
+  </div>
+</section>
+
+<section id="k3">
+  <div class="uloha">
+    <h2>Krok 3 — Vytvor <code>input.css</code> (<code>@theme</code> + komponenty) a kostru <code>index.html</code></h2>
+    <p>Vytvor súbor <code>input.css</code> a vlož doň svoje tokeny z <code>DESIGN.md</code> (príklad nižšie uprav podľa svojej palety a fontov):</p>
+    <pre><span class="kw">@import</span> <span class="st">"tailwindcss"</span>;
+
+<span class="kw">@theme</span> {
+  <span class="at">--color-ink</span>: #14213d;
+  <span class="at">--color-muted</span>: #55607a;
+  <span class="at">--color-primary</span>: #2b59c3;
+  <span class="at">--color-primary-dark</span>: #1f4299;
+  <span class="at">--color-surface</span>: #f3f5f9;
+  <span class="at">--color-line</span>: #d5dbe8;
+  <span class="at">--color-danger</span>: #b3261e;
+  <span class="at">--color-ok</span>: #1f7a46;
+  <span class="at">--color-ok-soft</span>: #dff3e7;
+
+  <span class="at">--font-head</span>: <span class="st">"Manrope"</span>, system-ui, sans-serif;
+  <span class="at">--font-body</span>: <span class="st">"DM Sans"</span>, system-ui, sans-serif;
+}
+
+<span class="kw">@layer</span> base {
+  html { scroll-behavior: smooth; }
+  body { <span class="kw">@apply</span> bg-white font-body text-base text-ink antialiased; }
+  h1, h2, h3 { <span class="kw">@apply</span> font-head font-semibold tracking-tight; }
+  :focus-visible { <span class="kw">@apply</span> outline-2 outline-offset-2 outline-primary; }
+}
+
+<span class="kw">@layer</span> components {
+  .container-x { <span class="kw">@apply</span> mx-auto max-w-5xl px-4 md:px-6; }
+  .btn { <span class="kw">@apply</span> inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 font-semibold text-white transition-colors hover:bg-primary-dark; }
+  .card { <span class="kw">@apply</span> rounded-lg border border-line bg-white p-6 shadow-sm; }
+  .label { <span class="kw">@apply</span> mb-1 block text-sm font-semibold; }
+  .field { <span class="kw">@apply</span> block w-full rounded-md border border-line bg-white px-3 py-2.5 text-base; }
+  .field-error { <span class="kw">@apply</span> mt-1 text-sm text-danger; }
+  .badge { <span class="kw">@apply</span> inline-flex items-center rounded px-2.5 py-0.5 text-xs font-semibold; }
+}</pre>
+
+    <p>Vytvor kostru <code>index.html</code> s Google Fonts a odkazom na lokálny <code>./output.css</code> (žiadny CDN skript):</p>
+    <pre><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="st">"sk"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="st">"UTF-8"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="st">"viewport"</span> <span class="at">content</span>=<span class="st">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;title&gt;</span><span class="fill">Názov mojej aplikácie</span><span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="st">"preconnect"</span> <span class="at">href</span>=<span class="st">"https://fonts.googleapis.com"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="st">"preconnect"</span> <span class="at">href</span>=<span class="st">"https://fonts.gstatic.com"</span> <span class="at">crossorigin</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">href</span>=<span class="st">"https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap"</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"./output.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/head&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+  <span class="tg">&lt;div</span> <span class="at">class</span>=<span class="st">"container-x py-12"</span><span class="tg">&gt;</span>
+    <span class="tg">&lt;h1</span> <span class="at">class</span>=<span class="st">"text-4xl mb-4"</span><span class="tg">&gt;</span>Test dizajnového systému<span class="tg">&lt;/h1&gt;</span>
+    <span class="tg">&lt;a</span> <span class="at">href</span>=<span class="st">"#"</span> <span class="at">class</span>=<span class="st">"btn"</span><span class="tg">&gt;</span>Hlavné tlačidlo<span class="tg">&lt;/a&gt;</span>
+  <span class="tg">&lt;/div&gt;</span>
+<span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+    <p>Spusti <code>npm run dev</code> v termináli, otvor <code>index.html</code> v prehliadači a skús <strong>zmeniť <code>--color-primary</code> v <code>input.css</code></strong> → ulož → obnov (Ctrl+R). Tlačidlo zmenilo farbu z jediného miesta!</p>
+    <div class="check">✅ Tvoj vlastný dizajnový systém v <code>input.css</code> funguje cez <code>npm run dev</code> a mení farby z jedného riadku.</div>
+  </div>
+</section>
+
+<section id="k4">
+  <div class="uloha">
+    <h2>Krok 4 — Experiment: Prompt A vs. Prompt B (Hero sekcia)</h2>
+    <p>Otestuj oba prompty v AI (nový chat pre každý alebo jasne oddelené) a výsledky porovnaj:</p>
+    <p><strong>Prompt A (vágny):</strong></p>
+    <pre>Urob hero sekciu pre moju webovú appku na tému <span class="fill">[téma]</span>.</pre>
+
+    <p><strong>Prompt B (inžiniersky — s kontextom a tokenmi):</strong></p>
+    <pre>Kontext: Staviam verejný frontend pre aplikáciu "<span class="fill">[názov]</span>" (<span class="fill">[účel z ZADANIE.md]</span>).
+Stack: čisté HTML + lokálny Tailwind CSS v4 (už mám vlastný input.css a output.css).
+Dostupné tokeny z @theme a komponenty z @layer components:
+- kontajner: container-x
+- komponenty: btn, card, badge
+- farby: text-ink, text-muted, text-primary, bg-surface, border-line, bg-ok-soft, text-ok
+- fonty: font-head, font-body
+Cieľ: Vytvor hero sekciu (&lt;section&gt;).
+Obsah: hlavný nadpis "<span class="fill">[nadpis]</span>", krátky podnadpis, hlavné tlačidlo "<span class="fill">[CTA]</span>" s odkazom na #formular, sekundárny odkaz "#ako" a vpravo ukážková HTML karta (bez externého obrázka, len čisté HTML + Tailwind, s aria-hidden="true").
+Rozloženie: na mobile 1 stĺpec, od md: 2 stĺpce vedľa seba.
+Obmedzenia: len Tailwind CSS v4 triedy a moje komponenty, žiadny CDN &lt;script&gt;, žiadny &lt;style&gt;, žiadny JavaScript, text po slovensky.
+Výstup: iba kód &lt;section&gt;...&lt;/section&gt; bez zbytočného balastu.</pre>
+
+    <table class="cheat">
+      <tr><th>Kritérium porovnania</th><th>Prompt A</th><th>Prompt B</th></tr>
+      <tr><td>Použil moje farby a komponenty (<code>btn</code>, <code>container-x</code>)?</td><td></td><td></td></tr>
+      <tr><td>Pridal zakázaný CDN <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code> alebo JS?</td><td></td><td></td></tr>
+      <tr><td>Funguje hneď po vložení do <code>&lt;main&gt;</code>?</td><td></td><td></td></tr>
+      <tr><td>Čo treba ručne opraviť?</td><td></td><td></td></tr>
+    </table>
+    <p>Víťazný výstup z <strong>Promptu B</strong> vlož do <code>&lt;main&gt;</code> v <code>index.html</code>, ulož a pozri v prehliadači.</p>
+    <div class="check">✅ Máš porovnaný Prompt A vs. B a v <code>index.html</code> je tvoja Hero sekcia s vlastnými tokenmi.</div>
+  </div>
+</section>
+
+<section id="k5">
+  <div class="uloha">
+    <h2>Krok 5 — Iteratívne pridaj Hlavičku a sekciu „Ako to funguje“</h2>
+    <p>Držíme pravidlo <strong>1 prompt = 1 sekcia</strong>. Po každej sekcii kód ulož, obnov stránku, prečítaj každú triedu a <strong>aspoň 1 vec uprav ručne</strong>.</p>
+
+    <h3>5.1 Sticky hlavička (<code>&lt;header&gt;</code>)</h3>
+    <pre>Kontext: Rovnaký Tailwind v4 projekt (<span class="fill">[názov appky]</span>), komponenty container-x, btn, border-line, text-primary.
+Cieľ: Vytvor sticky hlavičku (&lt;header&gt;) pred &lt;main&gt;.
+Obsah: vľavo logo/názov aplikácie, vpravo navigácia (&lt;nav aria-label="Hlavná navigácia"&gt;) s odkazmi "#ako" a menším tlačidlom na "#formular" s triedami "btn h-10 px-4 text-sm".
+Rozloženie: na mobile skry vedľajší odkaz (hidden sm:inline), tlačidlo ostáva viditeľné. Sticky hore s jemným pozadím bg-white/95 backdrop-blur a spodnou čiarou border-b border-line.
+Obmedzenia: žiadny JS, žiadny CDN, žiadne !important. Iba &lt;header&gt;...&lt;/header&gt;.</pre>
+
+    <h3>5.2 Sekcia „Ako to funguje“ (<code>&lt;section id="ako"&gt;</code>)</h3>
+    <pre>Kontext: Rovnaký Tailwind v4 projekt, komponenty container-x, bg-surface, border-line, text-primary, text-muted, font-head.
+Cieľ: Pridaj sekciu id="ako" s nadpisom "Ako to funguje" a 3 krokmi v číslovanom zozname &lt;ol&gt;:
+1. <span class="fill">#####</span>
+2. <span class="fill">#####</span>
+3. <span class="fill">#####</span>
+Rozloženie: pozadie bg-surface s horným a spodným okrajom border-y border-line, na mobile 1 stĺpec, od sm: 3 stĺpce (sm:grid-cols-3 gap-6). Každý krok má výrazné číslo 01, 02, 03 v text-primary.
+Obmedzenia: len Tailwind v4 triedy, žiadny JS. Iba &lt;section id="ako"&gt;...&lt;/section&gt;.</pre>
+
+    <div class="warn"><p style="margin:0;"><strong>Ručné doladenie (povinné):</strong> Skontroluj v prehliadači medzery (<code>py-16 md:py-24</code>), kontrast, či tlačidlo v hlavičke pekne sedí cez <code>btn h-10 px-4 text-sm</code> a či naozaj nikde nie je CDN <code>&lt;script&gt;</code> ani <code>&lt;style&gt;</code>.</p></div>
+    <div class="check">✅ Máš funkčnú sticky hlavičku, hero aj 3 kroky „Ako to funguje“, každú triedu vieš vysvetliť.</div>
+  </div>
+</section>
+
+<section id="k6">
+  <div class="uloha">
+    <h2>Krok 6 — Založ <code>AI-DENNIK.md</code></h2>
+    <p>Vytvor v priečinku projektu súbor <code>AI-DENNIK.md</code> a zapíš minimálne 1 konkrétnu chybu alebo nedostatok, ktorý dnes AI urobila, a ako si ju našiel/opravil:</p>
+    <pre><span class="kw"># AI denník — &lt;názov projektu&gt;</span>
+
+<span class="kw">## Záznam 1 (07_03)</span>
+- **Čo som chcel:** <span class="fill">napr. Hero sekciu podľa DESIGN.md</span>
+- **Čo AI spackala / zabudla:** <span class="fill">napr. pri Prompte A dala modrú mimo palety a pridala CDN script</span>
+- **Ako som to zistil a opravil:** <span class="fill">vymazal som CDN, v Prompte B som vymenoval tokeny z input.css</span></pre>
+    <div class="check">✅ Máš prvý záznam v <code>AI-DENNIK.md</code>.</div>
+  </div>
+</section>
+
+<hr class="oddelovac">
+
+<section id="checklist">
+  <div class="uloha projekt">
+    <h2>🎯 Kontrola na konci hodiny 07_03</h2>
+    <ul>
+      <li>✅ <code>package.json</code> má skripty <code>"dev"</code> a <code>"build"</code>, beží <code>npm run dev</code></li>
+      <li>✅ existujú súbory <code>ZADANIE.md</code>, <code>DESIGN.md</code> a <code>AI-DENNIK.md</code></li>
+      <li>✅ <code>input.css</code> obsahuje <code>@theme</code> (vlastné farby a fonty) + <code>@layer base</code> + <code>@layer components</code></li>
+      <li>✅ <code>index.html</code> používa Google Fonts so SK diakritikou a výhradne <code>./output.css</code></li>
+      <li>✅ máš porovnaný Prompt A vs. B a postavené: <strong>Hlavička + Hero + Ako to funguje</strong></li>
+      <li>✅ v každej sekcii vieš vysvetliť použité triedy</li>
+    </ul>
+    <p style="margin-top:.75rem;"><strong>Nabudúce (07_04):</strong> Doplníme sekciu posledných záznamov, formulár pripravený pre TypeScript a pätu, spravíme DevTools test + AI Code Review, produkčný <code>npm run build</code>, GitHub + GitHub Pages a 30-sekundovú obhajobu.</p>
+  </div>
+
+  <div class="uloha bonus">
+    <h2>⭐ Bonus (ak stíhaš)</h2>
+    <ol>
+      <li>Navrhni vlastné malé <strong>inline SVG logo</strong> (napr. 24×24 px) do hlavičky namiesto emoji a pridaj mu <code>aria-hidden="true"</code>.</li>
+      <li>Over, že zmena <code>--color-primary</code> v <code>input.css</code> naozaj prefarbí hlavičku, Hero aj kroky naraz (potom vráť svoju farbu).</li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>
