@@ -23,6 +23,7 @@
 # 07 Téma - Web a AI
 - [07_02_logo_md_agent_zadanie.html](https://danakozakova.github.io/SS_TIR_IIIC/07_02_logo_md_agent_zadanie.html)
 - [07_01_web_s_ai_ukazka.png](07_01_web_s_ai_ukazka.png)
+- prvotná verzia súboru zadanie.md: [07_md_prompty/zadanie.md](07_md_prompty/zadanie.md)
 
   
 NAHRAŤ: https://spstv-my.sharepoint.com/:f:/g/personal/dana_kozakova_strednaskolats_sk/IgC-YjUsDnA7QaSsz_N3BX1pAf2ZYi5FOsvYecX5LXFyuEM
