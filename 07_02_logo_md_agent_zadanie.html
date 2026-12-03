@@ -79,67 +79,81 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
 
 <section id="k2">
   <div class="uloha">
-    <h2>Krok 2 — Zostav vlastný prompt a vytvor inline SVG logo (~15 riadkov)</h2>
-    <p>Skôr než požiadaš AI o logo, spíš si (do poznámky alebo v hlave) 4 rozhodnutia človeka:</p>
+    <h2>Krok 2 — Značka, positioning a vlastné SVG logo (postup M. Stibůrka)</h2>
+    <p>Značka nevzniká jedným promptom <em>„urob mi logo“</em>. Ideme podľa overeného postupu z praxe (<a href="https://stiburekmartin.cz/blog/zapomen-na-tuctovou-ai-grafiku" target="_blank">M. Stibůrek — Zapomeň na tuctovou AI grafiku</a>), v <strong>dvoch iteratívnych krokoch</strong>:</p>
+
+    <h3>2.1 Rýchly prieskum konkurencie a positioning (bez kreslenia loga!)</h3>
+    <p>V Antigravity napíš vlastný prompt, v ktorom požiadaš AI o:</p>
     <ol>
-      <li><strong>Názov značky</strong> a <strong>3 slová charakteru</strong> (napr. <em>technický, čistý, spoľahlivý</em> alebo <em>rýchly, lokálny, moderný</em>).</li>
-      <li><strong>Symbol / tvar</strong>, ktorý vystihuje tému (napr. blesk v štíte, kľúč, záložka, kvapka…).</li>
-      <li><strong>Jedna hlavná farba</strong>, ktorá sa ti k téme hodí.</li>
+      <li><strong>Rýchly prieskum 5–8 podobných webov/služieb</strong> z tvojej témy: čo robia všetci rovnako (aké farby, klišé, sľuby používajú) a čím sa môžeš odlíšiť.</li>
+      <li><strong>Návrh 2–3 positioningov</strong> (pre koho presne, proti čomu sa vyhraniť, hlavný sľub, 3 slová charakteru značky).</li>
+      <li><strong>Tvoje rozhodnutie:</strong> Vyber si 1 smer (alebo ho s AI dolaď), až kým ho neschváliš. Výsledný 3-riadkový positioning si zapíš do <code>ZADANIE.md</code> (alebo <code>positioning.md</code>).</li>
     </ol>
 
-    <h3>2.1 Zostav vlastný 4-dielny prompt pre Antigravity</h3>
-    <p>Nepoužívaj holé <em>„urob mi logo“</em>. Napíš vlastný prompt tak, aby obsahoval všetky 4 časti:</p>
+    <h3>2.2 Dva až tri vizuálne smery + skutočné vektorové SVG logo</h3>
+    <p>Až po schválení positioningu požiadaj AI o <strong>2–3 vizuálne smery</strong> (symbol, hlavná farba, štýl) s jasnými mantinelmi:</p>
     <table class="cheat">
       <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
-      <tr><td><strong>1. Kontext značky</strong></td><td>názov projektu + 3 slová charakteru + aký symbol chceš</td></tr>
-      <tr><td><strong>2. Cieľ</strong></td><td>vytvoriť minimalistickú vektorovú ikonu pre hlavičku webu</td></tr>
-      <tr><td><strong>3. Technické obmedzenia</strong></td><td>výhradne čisté inline <code>&lt;svg&gt;</code> s <code>viewBox="0 0 32 32"</code>, <strong>max. ~15 riadkov</strong>, bez bieleho/čierneho pozadia, farba cez <code>currentColor</code>, žiadny <code>&lt;text&gt;</code> element ani zložité gradienty, <code>aria-hidden="true"</code></td></tr>
-      <tr><td><strong>4. Formát výstupu</strong></td><td>vypíš iba kód <code>&lt;svg&gt;...&lt;/svg&gt;</code> a krátko vysvetli použité tvary</td></tr>
+      <tr><td><strong>1. Schválený positioning</strong></td><td>názov projektu + tvoj vybraný positioning a 3 slová charakteru</td></tr>
+      <tr><td><strong>2. Odlíšenie a zákaz klišé</strong></td><td>navrhni 2–3 odlišné vizuálne smery; <strong>žiadne</strong> automatické štetcové pruhy, žiara, generické odznaky ani dúhové gradienty</td></tr>
+      <tr><td><strong>3. Technické obmedzenia SVG</strong></td><td><strong>skutočné vektorové krivky</strong> (nie bitmapa v SVG!), čisté inline <code>&lt;svg viewBox="0 0 32 32"&gt;</code>, <strong>max. ~15 riadkov</strong>, bez pozadia, farba cez <code>currentColor</code> (funguje na svetlom aj tmavom pozadí), žiadny <code>&lt;text&gt;</code>, <code>aria-hidden="true"</code></td></tr>
+      <tr><td><strong>4. Iterácia a výstup</strong></td><td>najprv slovný návrh + jednoduché SVG koncepty; finálne vybrané logo vysvetli po jednotlivých tvaroch</td></tr>
     </table>
 
-    <h3>2.2 Vyskúšaj logo v <code>index.html</code> a urob 1 ručnú úpravu</h3>
+    <h3>2.3 Otestuj logo na svetlom aj tmavom pozadí a urob 1 ručnú úpravu</h3>
     <ol>
-      <li>Vlož vygenerované <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> a otvor stránku v prehliadači.</li>
-      <li>Urob priamo v SVG kóde <strong>aspoň 1 ručnú úpravu</strong> (napr. zmeň hrúbku čiary <code>stroke-width</code>, zaoblenie <code>rx</code> alebo veľkosť <code>width</code>/<code>height</code>) a skontroluj v prehliadači, ako sa logo zmenilo.</li>
+      <li>Vlož vybrané <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> a over v prehliadači, že vyzerá čisto na svetlom aj tmavom podklade (žiadny biely štvorec).</li>
+      <li>Urob priamo v SVG kóde <strong>aspoň 1 ručnú úpravu</strong> (napr. <code>stroke-width</code>, zaoblenie <code>rx</code> alebo <code>width</code>/<code>height</code>) a over zmenu v prehliadači.</li>
     </ol>
-    <div class="check">✅ Máš vlastné ~15-riadkové inline <code>&lt;svg&gt;</code> logo s <code>viewBox</code> a <code>currentColor</code>, bez pozadia a vyskúšané v prehliadači.</div>
+    <div class="check">✅ Máš schválený positioning a vlastné ~15-riadkové vektorové <code>&lt;svg&gt;</code> logo s <code>currentColor</code> otestované na svetlom aj tmavom pozadí.</div>
   </div>
 </section>
 
 <section id="k3">
   <div class="uloha">
-    <h2>Krok 3 — Over farby a písma a napíš od nuly dvojvrstvový <code>DESIGN.md</code></h2>
+    <h2>Krok 3 — Napíš <code>DESIGN.md</code> podľa oficiálnej GitHub špecifikácie</h2>
+    <p>Oficiálny formát a pravidlá nájdeš na GitHube Google Labs: <a href="https://github.com/google-labs-code/design.md" target="_blank"><strong>github.com/google-labs-code/design.md</strong></a> (podrobná špecifikácia: <a href="https://github.com/google-labs-code/design.md/blob/main/docs/spec.md" target="_blank"><code>docs/spec.md</code></a>).</p>
 
-    <h3>3.1 Paleta + WebAIM kontrast (≥ 4,5 : 1)</h3>
-    <p>Zvoľ si z loga a témy malú farebnú paletu (6–7 rolí): <strong>pozadie</strong> (<code>bg</code>), <strong>plochy kariet</strong> (<code>surface</code>), <strong>hlavný text</strong> (<code>ink</code>), <strong>vedľajší text</strong> (<code>muted</code>), <strong>hlavná farba</strong> (<code>primary</code>), <strong>tmavší odtieň pri hoveri</strong> (<code>primary_hover</code>) a <strong>oddeľovač</strong> (<code>line</code>). Ak treba, pomôž si návrhom 3 paliet od AI.</p>
-    <p>Otvor <code>webaim.org/resources/contrastchecker</code> a over, či má <code>ink</code> na <code>bg</code> aj text na tlačidle <code>primary</code> kontrast aspoň <strong>4,5 : 1</strong>.</p>
-
-    <h3>3.2 Google Fonts + test slovenskej diakritiky</h3>
-    <p>Na <code>fonts.google.com</code> vyber maximálne <strong>2 písma</strong> (1 výraznejšie na nadpisy, 1 pokojné na text). Do testovacieho poľa <em>Type something</em> vlož túto vetu a over, či všetky mäkčene a dĺžne sedia k zvyšku písma:</p>
+    <h3>3.1 Paleta + WebAIM kontrast (≥ 4,5 : 1) + Google Fonts SK diakritika</h3>
+    <p>Zvoľ si z loga malú paletu (<code>primary</code>, <code>secondary</code>, <code>ink</code>, <code>muted</code>, <code>neutral</code>/<code>bg</code>, <code>surface</code>, <code>line</code>). Over kontrast textu a tlačidiel na <code>webaim.org/resources/contrastchecker</code> (aspoň <strong>4,5 : 1</strong>) a na <code>fonts.google.com</code> otestuj max. <strong>2 písma</strong> touto vetou:</p>
     <pre>Ľubomír, šéfkuchár z Oravy, žiada rýchlu opravu kôlne.</pre>
 
-    <h3>3.3 Ručné napísanie <code>DESIGN.md</code> vo VS Code</h3>
-    <p>V koreni projektu vytvor nový prázdny súbor <strong><code>DESIGN.md</code></strong> a napíš ho v dvoch vrstvách:</p>
+    <h3>3.2 Ručné napísanie <code>DESIGN.md</code> v oficiálnej štruktúre (od nuly vo VS Code)</h3>
+    <p>V koreni projektu vytvor prázdny súbor <strong><code>DESIGN.md</code></strong> v dvoch vrstvách podľa <a href="https://github.com/google-labs-code/design.md" target="_blank"><code>google-labs-code/design.md</code></a>:</p>
     <ol>
-      <li><strong>Horná vrstva — YAML hlavička (medzi <code>---</code> a <code>---</code>):</strong> zapíš do nej 5 skupín: <code>brand</code> (názov, slogan, tón), <code>logo</code> (<code>inline-svg</code>, popis symbolu), <code>colors</code> (tvoje overené HEX kódy), <code>typography</code> (<code>heading_font</code>, <code>body_font</code>, otestovaná sada diakritiky) a <code>layout</code> (<code>max_width</code>, <code>radius</code>, <code>contrast_min</code>).
-        <br><em>Pozor na syntax YAML — krátky príklad 3 riadkov (HEX farba musí byť v úvodzovkách!):</em>
+      <li><strong>Horná vrstva — YAML hlavička (medzi <code>---</code> a <code>---</code>):</strong> použi oficiálne kľúče <code>name</code>, <code>colors</code> (HEX v úvodzovkách!), <code>typography</code> (objekty <code>h1</code> a <code>body-md</code> s <code>fontFamily</code> a <code>fontSize</code>), <code>rounded</code> (<code>sm</code>, <code>md</code>), <code>spacing</code> (<code>sm</code>, <code>md</code>) a <code>components</code> (napr. <code>button-primary</code> s odkazmi <code>"{colors.primary}"</code>, <code>textColor</code>, <code>backgroundColor</code>, <code>rounded</code>, <code>padding</code>).
+        <br><em>Mini-ukážka oficiálnej syntaxe (HEX v úvodzovkách, odsadenie 2 medzery!):</em>
         <pre><span class="kw">---</span>
+<span class="tg">name</span>: <span class="st">"Názov tvojho projektu"</span>
 <span class="tg">colors</span>:
-  <span class="at">bg</span>: <span class="st">"#FFFFFF"</span>
   <span class="at">primary</span>: <span class="st">"#2B59C3"</span>
+  <span class="at">on-primary</span>: <span class="st">"#FFFFFF"</span>
+  <span class="at">neutral</span>: <span class="st">"#FFFFFF"</span>
+<span class="tg">typography</span>:
+  <span class="at">h1</span>: { <span class="at">fontFamily</span>: <span class="st">Manrope</span>, <span class="at">fontSize</span>: <span class="st">2.5rem</span> }
+  <span class="at">body-md</span>: { <span class="at">fontFamily</span>: <span class="st">DM Sans</span>, <span class="at">fontSize</span>: <span class="st">1rem</span> }
+<span class="tg">components</span>:
+  <span class="at">button-primary</span>:
+    <span class="at">backgroundColor</span>: <span class="st">"{colors.primary}"</span>
+    <span class="at">textColor</span>: <span class="st">"{colors.on-primary}"</span>
 <span class="kw">---</span></pre>
       </li>
-      <li><strong>Spodná vrstva — pravidlá značky v Markdown formáte:</strong> pridaj nadpisy <code>##</code> a vlastnými slovami napíš:
+      <li><strong>Spodná vrstva — Markdown pravidlá v kanonickom poradí sekcií:</strong>
         <ul>
-          <li>charakter značky v 3 slovách a či ide o svetlú alebo tmavú tému,</li>
-          <li>kde sa smie použiť farba <code>primary</code> (iba CTA tlačidlá, odkazy a štítky — nie celé odseky),</li>
-          <li>pravidlá pre logo, fonty a pravdivé (alebo označené testovacie) kontakty,</li>
-          <li>sekciu <strong><code>## Čo NIKDY nerobiť</code></strong> s aspoň <strong>3 zákazmi proti tuctovej AI grafike</strong> (napr. žiadne farby mimo YAML palety, žiadne vymyslené štatistiky či recenzie, žiadne zbytočné gradienty/efekty).</li>
+          <li><code>## Overview</code> — positioning, charakter v 3 slovách, svetlá/tmavá téma a opis SVG loga (svetlé + tmavé pozadie),</li>
+          <li><code>## Colors</code> — kde sa smie použiť <code>primary</code> (iba CTA a odkazy) a pravidlo kontrastu ≥ 4,5:1,</li>
+          <li><code>## Typography</code> — max. 2 Google Fonts otestované na <code>ľščťžýáíéúäô</code>,</li>
+          <li><code>## Components</code> — ako vyzerá hlavné tlačidlo a karta,</li>
+          <li><code>## Do's and Don'ts</code> — aspoň <strong>3 zákazy proti tuctovej AI grafike</strong> (žiadne farby mimo YAML, žiadne vymyslené štatistiky/recenzie, žiadne zbytočné gradienty a odznaky).</li>
         </ul>
       </li>
     </ol>
-    <p>Skontroluj formátovanie náhľadom vo VS Code (<code>Ctrl + Shift + V</code>).</p>
-    <div class="check">✅ <code>DESIGN.md</code> má platnú YAML hlavičku s <code>"..."</code> pri farbách, overený kontrast ≥ 4,5:1, SK fonty a vlastné pravidlá značky.</div>
+
+    <h3>3.3 Automatická kontrola cez oficiálny Google linter!</h3>
+    <p>V termináli VS Code spusti oficiálny validátor (na Windows použi alias <code>designmd</code>) a oprav prípadné chyby kontrastu alebo preklepy:</p>
+    <pre>npx -p @google/design.md designmd lint DESIGN.md</pre>
+    <p><em>Tip:</em> Ak budeš niekedy neskôr nechávať <code>DESIGN.md</code> dopĺňať AI agentom, vždy daj do promptu odkaz <code>https://github.com/google-labs-code/design.md</code>, nech formát nehádá.</p>
+    <div class="check">✅ <code>DESIGN.md</code> prešiel kontrolou <code>designmd lint DESIGN.md</code> (0 chýb), má kontrast ≥ 4,5:1 a otestované SK fonty.</div>
   </div>
 </section>
 
@@ -189,8 +203,10 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
   <div class="uloha bonus">
     <h2>⭐ Bonus (pre rýchlych)</h2>
     <ol>
-      <li>Prenes z <code>DESIGN.md</code> do svojho <code>input.css</code> prvý blok <code>@theme</code> aspoň pre <code>--color-primary</code> a <code>--color-ink</code>.</li>
-      <li>Spusti v termináli <code>npx @tailwindcss/cli -i ./input.css -o ./output.css --watch</code>, pripoj <code>./output.css</code> do <code>index.html</code> a daj na svoje inline SVG triedu <code>class="text-primary"</code>. Over, že zmena jedného HEX kódu v <code>input.css</code> hneď prefarbí tvoje logo!</li>
+      <li>Vyskúšaj oficiálny export z tvojho <code>DESIGN.md</code> rovno do <strong>Tailwind v4 <code>@theme</code></strong> bloku:
+        <pre>npx -p @google/design.md designmd export --format css-tailwind DESIGN.md</pre>
+      </li>
+      <li>Prenes vygenerovaný blok <code>@theme</code> (aspoň <code>--color-primary</code> a <code>--color-ink</code>) do <code>input.css</code>, spusti <code>npx @tailwindcss/cli -i ./input.css -o ./output.css --watch</code>, pripoj <code>./output.css</code> do <code>index.html</code> a daj na svoje inline SVG <code>class="text-primary"</code>. Over, že zmena jedného HEX kódu v <code>input.css</code> hneď prefarbí tvoje logo!</li>
     </ol>
   </div>
 </section>
