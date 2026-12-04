@@ -79,33 +79,26 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
 
 <section id="k2">
   <div class="uloha">
-    <h2>Krok 2 — Značka, positioning a vlastné SVG logo (postup M. Stibůrka)</h2>
-    <p>Značka nevzniká jedným promptom <em>„urob mi logo“</em>. Ideme podľa overeného postupu z praxe (<a href="https://stiburekmartin.cz/blog/zapomen-na-tuctovou-ai-grafiku" target="_blank">M. Stibůrek — Zapomeň na tuctovou AI grafiku</a>), v <strong>dvoch iteratívnych krokoch</strong>:</p>
+    <h2>Krok 2 — Značka, positioning a vlastné SVG logo podľa Google štandardu</h2>
+    <p>Značka nevzniká jedným holým promptom <em>„urob mi logo“</em>. Opierame sa o otvorený štandard od Google Labs na GitHube: <a href="https://github.com/google-labs-code/design.md" target="_blank"><strong>github.com/google-labs-code/design.md</strong></a>.</p>
+    <p><strong>Čo tento štandard rieši?</strong> Bežné AI výstupy bez jasných pravidiel pôsobia tuctovo — farby, tvary a štýl si model zakaždým vymýšľa nanovo. Štandard <code>DESIGN.md</code> rieši presne toto: dáva AI presnú vizuálnu identitu (tokeny + pravidlá použitia), aby logo, farby aj celý web držali jednotný štýl a nespĺňali len „priemerné AI klišé“.</p>
 
-    <h3>2.1 Rýchly prieskum konkurencie a positioning (bez kreslenia loga!)</h3>
-    <p>V Antigravity napíš vlastný prompt, v ktorom požiadaš AI o:</p>
-    <ol>
-      <li><strong>Rýchly prieskum 5–8 podobných webov/služieb</strong> z tvojej témy: čo robia všetci rovnako (aké farby, klišé, sľuby používajú) a čím sa môžeš odlíšiť.</li>
-      <li><strong>Návrh 2–3 positioningov</strong> (pre koho presne, proti čomu sa vyhraniť, hlavný sľub, 3 slová charakteru značky).</li>
-      <li><strong>Tvoje rozhodnutie:</strong> Vyber si 1 smer (alebo ho s AI dolaď), až kým ho neschváliš. Výsledný 3-riadkový positioning si zapíš do <code>ZADANIE.md</code> (alebo <code>positioning.md</code>).</li>
-    </ol>
-
-    <h3>2.2 Dva až tri vizuálne smery + skutočné vektorové SVG logo</h3>
-    <p>Až po schválení positioningu požiadaj AI o <strong>2–3 vizuálne smery</strong> (symbol, hlavná farba, štýl) s jasnými mantinelmi:</p>
+    <h3>2.1 Zostav jeden premyslený prompt pre Antigravity (prieskum → positioning → SVG logo)</h3>
+    <p>Všetko zadáš agentovi <strong>naraz v jednom prompte</strong> a potom s ním len iteruješ, kým neschváliš finálnu podobu. Tvoj prompt musí obsahovať tieto 4 časti:</p>
     <table class="cheat">
       <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
-      <tr><td><strong>1. Schválený positioning</strong></td><td>názov projektu + tvoj vybraný positioning a 3 slová charakteru</td></tr>
-      <tr><td><strong>2. Odlíšenie a zákaz klišé</strong></td><td>navrhni 2–3 odlišné vizuálne smery; <strong>žiadne</strong> automatické štetcové pruhy, žiara, generické odznaky ani dúhové gradienty</td></tr>
+      <tr><td><strong>1. Prieskum a positioning</strong></td><td>názov/téma tvojho projektu + požiadaj AI najprv preskúmať 5–8 podobných webov (čo robia všetci rovnako, čím sa odlíšiť) a navrhnúť 2–3 positioningy (pre koho, hlavný sľub, 3 slová charakteru)</td></tr>
+      <tr><td><strong>2. Odkaz na Google štandard</strong></td><td>vlož priamo odkaz <code>https://github.com/google-labs-code/design.md</code> a výslovne napíš, že <strong>výsledné logo a vizuálny smer majú rešpektovať tento Google štandard</strong> (jasná identita, žiadne náhodné klišé — žiadne štetcové pruhy, žiara, generické odznaky ani dúhové gradienty)</td></tr>
       <tr><td><strong>3. Technické obmedzenia SVG</strong></td><td><strong>skutočné vektorové krivky</strong> (nie bitmapa v SVG!), čisté inline <code>&lt;svg viewBox="0 0 32 32"&gt;</code>, <strong>max. ~15 riadkov</strong>, bez pozadia, farba cez <code>currentColor</code> (funguje na svetlom aj tmavom pozadí), žiadny <code>&lt;text&gt;</code>, <code>aria-hidden="true"</code></td></tr>
-      <tr><td><strong>4. Iterácia a výstup</strong></td><td>najprv slovný návrh + jednoduché SVG koncepty; finálne vybrané logo vysvetli po jednotlivých tvaroch</td></tr>
+      <tr><td><strong>4. Iterácia s tebou</strong></td><td>negeneruj finálne logo hneď naslepo — najprv mi ukáž 2–3 smery a <strong>iteruj so mnou, kým jeden neschválim</strong>; schválený 3-riadkový positioning si zapíš do <code>ZADANIE.md</code> a finálne logo nech AI vysvetlí po jednotlivých tvaroch</td></tr>
     </table>
 
-    <h3>2.3 Otestuj logo na svetlom aj tmavom pozadí a urob 1 ručnú úpravu</h3>
+    <h3>2.2 Otestuj logo na svetlom aj tmavom pozadí a urob 1 ručnú úpravu</h3>
     <ol>
       <li>Vlož vybrané <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> a over v prehliadači, že vyzerá čisto na svetlom aj tmavom podklade (žiadny biely štvorec).</li>
       <li>Urob priamo v SVG kóde <strong>aspoň 1 ručnú úpravu</strong> (napr. <code>stroke-width</code>, zaoblenie <code>rx</code> alebo <code>width</code>/<code>height</code>) a over zmenu v prehliadači.</li>
     </ol>
-    <div class="check">✅ Máš schválený positioning a vlastné ~15-riadkové vektorové <code>&lt;svg&gt;</code> logo s <code>currentColor</code> otestované na svetlom aj tmavom pozadí.</div>
+    <div class="check">✅ Máš schválený positioning a vlastné ~15-riadkové vektorové <code>&lt;svg&gt;</code> logo podľa Google štandardu (s <code>currentColor</code>), otestované na svetlom aj tmavom pozadí.</div>
   </div>
 </section>
 
