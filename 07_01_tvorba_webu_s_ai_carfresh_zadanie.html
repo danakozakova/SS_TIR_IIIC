@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekt pre vlastný web — zadanie</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
+nav { position: sticky; top: 0; background: #1e1b4b; color: white; display: flex; gap: .25rem; padding: .6rem 2rem; flex-wrap: wrap; z-index: 100; align-items: center; }
+nav strong { color: white; margin-right: .5rem; }
+nav a { color: #a5b4fc; text-decoration: none; font-size: .85rem; padding: .3rem .9rem; border-radius: .25rem; }
+nav a:hover { background: #312e81; color: white; }
+section { max-width: min(1200px, 92vw); margin: 0 auto; padding: 2.5rem 2rem; border-bottom: 1px solid #e2e8f0; }
+section:last-child { border-bottom: none; }
+h1 { font-size: 2.2rem; color: #1e1b4b; margin-bottom: .5rem; }
+h3 { font-size: 1.25rem; color: #4338ca; margin: 1.5rem 0 .6rem; }
+p  { margin-bottom: .85rem; }
+ul, ol { margin: .5rem 0 .85rem 1.5rem; }
+li { margin-bottom: .5rem; }
+code { background: #e0e7ff; color: #3730a3; padding: .15rem .5rem; border-radius: .3rem; font-size: .88em; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+pre  { background: #0f172a; color: #7dd3fc; padding: 1.4rem 1.8rem; border-radius: .75rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .92rem; overflow-x: auto; margin: 1rem 0 1.5rem; line-height: 1.7; white-space: pre-wrap; }
+pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac; } pre .tg { color: #60a5fa; } pre .kw { color: #c084fc; } pre .fill { color: #f472b6; font-weight: bold; }
+.info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.warn { background: #fff7ed; border-left: 4px solid #f97316; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+.uloha  { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 1rem 1.5rem; border-radius: 0 .5rem .5rem 0; margin-bottom: 1.5rem; }
+.uloha h2 { margin: 0 0 .5rem; color: #1e40af; font-size: 1.15rem; }
+.uloha p, .uloha li { margin: .25rem 0; color: #374151; }
+.projekt { border-left: 4px solid #22c55e; background: #f0fdf4; }
+.projekt h2 { color: #15803d; }
+.bonus   { border-left: 4px solid #a855f7; background: #fdf4ff; }
+.bonus h2 { color: #7e22ce; }
+.check { background: #f0fdf4; border-left: 4px solid #22c55e; padding: .6rem 1.2rem; border-radius: 0 .4rem .4rem 0; margin: .75rem 0 .25rem; font-size: .95rem; }
+.cheat { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; background: white; }
+.cheat th { background: #312e81; color: white; padding: .65rem 1rem; text-align: left; }
+.cheat td { padding: .55rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.oddelovac { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+.krok-h { font-size: 1.6rem; color: #1e40af; margin: 0 0 .9rem; padding-bottom: .4rem; border-bottom: 2px solid #bfdbfe; }
+</style>
+</head>
+<body>
+
+<nav>
+  <strong>07_01 Zadanie</strong>
+  <a href="#k1">1 npm projekt</a>
+  <a href="#k2">2 input.css &amp; index.html</a>
+  <a href="#k3">3 Skripty</a>
+  <a href="#k4">4 AI agent</a>
+  <a href="#checklist">Kontrola</a>
+</nav>
+
+<section id="start">
+  <h1>Projekt pre vlastný web — 07_01</h1>
+  <div class="info">
+    <p style="margin:0;"><strong>Máš pripravené:</strong></p>
+    <ul style="margin:.3rem 0 0 1.5rem;">
+      <li>Node.js v počítači (<code>node -v</code> a <code>npm -v</code> vypíšu verziu)</li>
+      <li>VS Code</li>
+      <li>AI agent (napr. Antigravity)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="k1">
+  <h2 class="krok-h">Krok 1 — Založ <code>npm</code> projekt</h2>
+  <div class="uloha">
+    <ul>
+      <li>vytvor priečinok pre svoj web (napr. <code>it-servis</code>)</li>
+      <li>otvor v ňom <code>cmd</code>: klikni do adresného riadka Prieskumníka → napíš <code>cmd</code> → Enter</li>
+      <li>spusti:</li>
+    </ul>
+    <pre>npm init -y
+npm install tailwindcss @tailwindcss/cli</pre>
+    <div class="check">✅ V priečinku sú <code>package.json</code>, <code>package-lock.json</code> a priečinok <code>node_modules</code>; správa končí <code>found 0 vulnerabilities</code>.</div>
+  </div>
+</section>
+
+<section id="k2">
+  <h2 class="krok-h">Krok 2 — Vytvor <code>input.css</code> a <code>index.html</code></h2>
+  <div class="uloha">
+    <ul>
+      <li>otvor priečinok vo VS Code (<strong>File → Open Folder</strong>)</li>
+      <li>vytvor <code>input.css</code> s jediným riadkom:</li>
+    </ul>
+    <pre><span class="kw">@import</span> <span class="st">"tailwindcss"</span>;</pre>
+    <ul>
+      <li>vytvor <code>index.html</code>:</li>
+    </ul>
+    <pre><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang</span>=<span class="st">"sk"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="st">"UTF-8"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="st">"viewport"</span> <span class="at">content</span>=<span class="st">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;title&gt;</span><span class="fill">Názov tvojho webu</span><span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"./output.css"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/head&gt;</span>
+<span class="tg">&lt;body</span> <span class="at">class</span>=<span class="st">"bg-slate-100 p-8"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;h1</span> <span class="at">class</span>=<span class="st">"text-3xl font-bold text-blue-600"</span><span class="tg">&gt;</span>Tailwind funguje!<span class="tg">&lt;/h1&gt;</span>
+<span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+    <ul>
+      <li>oba súbory ulož (<strong>Ctrl + S</strong>)</li>
+    </ul>
+    <div class="check">✅ V priečinku projektu sú <code>input.css</code> a <code>index.html</code>.</div>
+  </div>
+</section>
+
+<section id="k3">
+  <h2 class="krok-h">Krok 3 — Skripty <code>dev</code> / <code>build</code> a <code>npm run dev</code></h2>
+  <div class="uloha">
+    <ul>
+      <li>v <code>package.json</code> nahraď časť <code>"scripts"</code> týmto:</li>
+    </ul>
+    <pre>  <span class="st">"scripts"</span>: {
+    <span class="st">"dev"</span>: <span class="st">"tailwindcss -i ./input.css -o ./output.css --watch"</span>,
+    <span class="st">"build"</span>: <span class="st">"tailwindcss -i ./input.css -o ./output.css --minify"</span>
+  },</pre>
+    <ul>
+      <li>za zatváracou <code>}</code> bloku <code>"scripts"</code> nechaj čiarku (nasleduje ďalší riadok, napr. <code>"keywords"</code>)</li>
+      <li><code>package.json</code> ulož a v <code>cmd</code> spusti <code>npm run dev</code> — terminál nechaj bežať</li>
+      <li>otvor <code>index.html</code> v prehliadači (dvojklik v Prieskumníkovi)</li>
+      <li>v <code>index.html</code> zmeň <code>text-blue-600</code> na <code>text-red-600</code>, ulož a obnov stránku (<strong>Ctrl + R</strong>)</li>
+    </ul>
+    <div class="check">✅ Terminál vypísal <code>Done in …</code>, v priečinku pribudol <code>output.css</code> a nadpis je po obnovení červený.</div>
+  </div>
+</section>
+
+<section id="k4">
+  <h2 class="krok-h">Krok 4 — Otvor priečinok v AI agentovi</h2>
+  <div class="uloha">
+    <ul>
+      <li>otvor priečinok projektu v AI agentovi (napr. Antigravity)</li>
+      <li>zadaj agentovi, nech v bodoch vysvetlí, na čo slúži každý súbor a priečinok projektu — nič nemení</li>
+      <li>vysvetlenie si prečítaj a skontroluj</li>
+    </ul>
+    <div class="check">✅ Priečinok je otvorený vo VS Code aj v AI agentovi a agent vysvetlil každý súbor projektu.</div>
+  </div>
+</section>
+
+<hr class="oddelovac">
+
+<section id="checklist">
+  <div class="uloha projekt">
+    <h2>🎯 Kontrola na konci hodiny 07_01</h2>
+    <ul>
+      <li>✅ <code>package.json</code> má skripty <code>dev</code> a <code>build</code></li>
+      <li>✅ v projekte je <code>node_modules/</code> a <code>package-lock.json</code></li>
+      <li>✅ <code>input.css</code> obsahuje <code>@import "tailwindcss";</code> a <code>index.html</code> odkaz na <code>./output.css</code></li>
+      <li>✅ <code>npm run dev</code> vygeneruje <code>output.css</code> a zmena triedy sa po <strong>Ctrl + R</strong> prejaví v prehliadači</li>
+      <li>✅ priečinok je otvorený vo VS Code aj v AI agentovi</li>
+    </ul>
+    <p style="margin-top:.75rem;"><strong>Nabudúce (<code>07_02</code>):</strong> <code>ZADANIE.md</code>, vlastné SVG logo, <code>DESIGN.md</code> a <code>AGENTS.md</code>.</p>
+  </div>
+
+  <div class="uloha bonus">
+    <h2>⭐ Bonus (pre rýchlych)</h2>
+    <ol>
+      <li>do <code>index.html</code> pridaj 3 ďalšie Tailwind triedy (napr. <code>p-6</code>, <code>rounded-lg</code>, <code>bg-white</code>), ulož a v <code>output.css</code> nájdi (<strong>Ctrl + F</strong>), že pribudli</li>
+      <li>zastav <code>dev</code> (<strong>Ctrl + C</strong>), spusti <code>npm run build</code> a pozri, ako vyzerá <code>output.css</code>; potom znova <code>npm run dev</code></li>
+    </ol>
+  </div>
+</section>
+
+</body>
+</html>

@@ -117,15 +117,17 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
       <tr><th>Časť promptu</th><th>Čo do nej napíšeš</th></tr>
       <tr><td><strong>1. Odkaz na Google štandard</strong></td><td><code>https://github.com/google-labs-code/design.md</code> + logo a vizuálny smer majú rešpektovať tento štandard; žiadne štetcové pruhy, žiara, generické odznaky ani dúhové gradienty</td></tr>
       <tr><td><strong>2. Technické obmedzenia SVG</strong></td><td><strong>skutočné vektorové krivky</strong> (nie bitmapa v SVG), inline <code>&lt;svg viewBox="0 0 32 32"&gt;</code>, <strong>max. ~15 riadkov</strong>, bez pozadia, farba cez <code>currentColor</code>, žiadny <code>&lt;text&gt;</code>, <code>aria-hidden="true"</code></td></tr>
-      <tr><td><strong>3. Iterácia s tebou</strong></td><td>najprv 2–3 smery, <strong>iteruj so mnou, kým jeden neschválim</strong>; finálne logo vysvetli po jednotlivých tvaroch</td></tr>
+      <tr><td><strong>3. Iterácia s tebou</strong></td><td>najprv 2–3 smery — každý <strong>rovno vykresli do súboru <code>nahlad-loga.html</code></strong> (vedľa seba, na svetlom aj tmavom páse, veľkosť ~32–48&nbsp;px), nie len ako kód v chate; <strong>iteruj so mnou nad náhľadom, kým jeden neschválim</strong>; finálne logo vysvetli po jednotlivých tvaroch</td></tr>
     </table>
+
+    <p><strong>Na konci iterácie</strong> (keď máš schválené finálne logo) požiadaj agenta, aby ti do <code>ZADANIE.md</code> <strong>stručne dopísal, čo logo vyjadruje</strong>.</p>
 
     <h3>2.3 Otestuj logo na svetlom aj tmavom pozadí a urob 1 úpravu v kóde</h3>
     <ol>
-      <li>Vlož vybrané <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> a over v prehliadači, že vyzerá čisto na svetlom aj tmavom podklade (žiadny biely štvorec). <em>Tip:</em> background pod logom si nastav v DevTools (F12) alebo cez <code>style</code>.</li>
+      <li>Vlož vybrané <code>&lt;svg&gt;...&lt;/svg&gt;</code> do <code>index.html</code> <strong>s pevnou veľkosťou</strong> (napr. Tailwind <code>w-8 h-8</code>, prípadne <code>width="32" height="32"</code>) — inak sa SVG roztiahne na celú šírku rodiča — a over v prehliadači, že vyzerá čisto na svetlom aj tmavom podklade (žiadny biely štvorec). <em>Tip:</em> background pod logom si nastav v DevTools (F12) alebo cez <code>style</code>.</li>
       <li>Urob priamo v SVG kóde <strong>aspoň 1 úpravu</strong> (napr. <code>stroke-width</code>, zaoblenie <code>rx</code> alebo <code>width</code>/<code>height</code>) a over zmenu v prehliadači.</li>
     </ol>
-    <div class="check">✅ <code>ZADANIE.md</code> má sekciu <code>## Positioning</code> a máš vlastné ~15-riadkové vektorové <code>&lt;svg&gt;</code> logo podľa Google štandardu (s <code>currentColor</code>), otestované na svetlom aj tmavom pozadí.</div>
+    <div class="check">✅ <code>ZADANIE.md</code> má sekciu <code>## Positioning</code> a máš vlastné ~15-riadkové vektorové <code>&lt;svg&gt;</code> logo (s <code>currentColor</code>), otestované na svetlom aj tmavom pozadí.</div>
   </div>
 </section>
 
@@ -275,7 +277,8 @@ spoľahlivý, vecný. Svetlá téma. Logo: …
     <h2>🎯 Kontrola na konci hodiny 07_02</h2>
     <ul>
       <li>✅ V koreni projektu sú 3 vlastné súbory: <code>ZADANIE.md</code>, <code>DESIGN.md</code> a <code>AGENTS.md</code></li>
-      <li>✅ V <code>index.html</code> máš otestované vlastné ~15-riadkové inline <code>&lt;svg&gt;</code> logo s <code>currentColor</code> (po min. 1 úprave v kóde)</li>
+      <li>✅ V <code>ZADANIE.md</code> je sekcia <code>## Positioning</code> a <strong>stručný opis, čo logo vyjadruje</strong></li>
+      <li>✅ V <code>index.html</code> máš otestované vlastné ~15-riadkové inline <code>&lt;svg&gt;</code> logo s <code>currentColor</code> (po min. 1 úprave v kóde), <strong>vložené s pevnou veľkosťou (neroztiahnuté)</strong></li>
       <li>✅ Farby z <code>DESIGN.md</code> majú overený kontrast <code>≥ 4,5 : 1</code> vo WebAIM a písma prešli testom slovenskej diakritiky</li>
       <li>✅ Váš <code>AGENTS.md</code> odmietol pokus o <code>tailwind.config.js</code> a <code>bg-blue-600</code></li>
     </ul>

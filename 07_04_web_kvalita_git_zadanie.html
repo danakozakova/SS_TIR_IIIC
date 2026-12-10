@@ -73,7 +73,7 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
 Mám v input.css triedy: container-x, card, btn, label, field, field-error, badge, badge-new, badge-progress, badge-done, bg-surface, border-line, text-muted, text-primary.
 Úloha 1: Vytvor sekciu id="nahlasky" s 3 statickými ukážkovými kartami záznamov (v mriežke md:grid-cols-3 gap-6), každá používa .card a jeden zo stavov .badge-new / .badge-progress / .badge-done.
 Úloha 2: Vytvor sekciu id="formular" (md:grid-cols-[.8fr_1.2fr] gap-10): vľavo nadpis a krátke vysvetlenie, vpravo &lt;form id="ticket-form" class="card space-y-5" novalidate&gt; s týmito poľami z ZADANIE.md:
-<span class="fill">[napr. title (text), category (select so 4 možnosťami), room (text), description (textarea), email (email)]</span>
+<span class="fill">[napr. title (text), category (select so 4 možnosťami), device (text — typ/model), description (textarea), email (email)]</span>
 Požiadavky na formulár:
 - každé pole má spárovaný &lt;label for="..." class="label"&gt;, sémantické id a name, triedu class="field" a pod ním &lt;p class="field-error" data-error-for="..."&gt;&lt;/p&gt;
 - tlačidlo &lt;button type="submit" class="btn w-full"&gt;Odoslať&lt;/button&gt;
@@ -82,7 +82,7 @@ Obmedzenia: len Tailwind v4 triedy, žiadny CDN, žiadny &lt;style&gt;, žiadny 
 Výstup: iba kód týchto dvoch &lt;section&gt; blokov.</pre>
 
     <h3>1.3 Päta (<code>&lt;footer&gt;</code>)</h3>
-    <p>Pod <code>&lt;/main&gt;</code> doplň (buď ručne alebo krátkym promptom) pätu s názvom aplikácie, rokom 2026, poznámkou <em>školský projekt</em> a odkazom späť hore.</p>
+    <p>Pod <code>&lt;/main&gt;</code> doplň (buď sám alebo krátkym promptom) pätu s názvom aplikácie, rokom 2026, poznámkou <em>školský projekt</em> a odkazom späť hore.</p>
 
     <div class="info"><p style="margin:0;">Formulár zatiaľ po kliknutí na <em>Odoslať</em> dáta nikam nepošle — presne na tieto <code>id</code> a <code>name</code> ho napojíme v <strong>TC5 (TypeScript)</strong>.</p></div>
     <div class="check">✅ Celá verejná stránka je kompletná (hlavička, hero, kroky, záznamy, formulár, päta).</div>
