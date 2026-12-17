@@ -22,6 +22,7 @@
 
 # 07 Téma - Web a AI
 - [07_01_web_s_ai_ukazka.png](07_01_web_s_ai_ukazka.png)
+- [07_01_tvorba_webu_s_ai_carfresh_zadanie.html](https://danakozakova.github.io/SS_TIR_IIIC/07_01_tvorba_webu_s_ai_carfresh_zadanie.html)
 - [07_02_logo_md_agent_zadanie.html](https://danakozakova.github.io/SS_TIR_IIIC/07_02_logo_md_agent_zadanie.html)
 - prvotná verzia súboru zadanie.md: [07_md_prompty/zadanie.md](07_md_prompty/zadanie.md)
 
