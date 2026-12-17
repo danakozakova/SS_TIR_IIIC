@@ -31,6 +31,4 @@ NAHRAŤ: https://spstv-my.sharepoint.com/:f:/g/personal/dana_kozakova_strednasko
 
 ---
 
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-
 
