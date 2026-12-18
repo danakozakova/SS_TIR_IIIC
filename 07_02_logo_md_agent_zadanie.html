@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Logo, Markdown, DESIGN.md a AGENTS.md — zadanie</title>
+<title>Zadanie 07_02 — Logo, Markdown, DESIGN.md a AGENTS.md</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; font-size: 20px; line-height: 1.7; }
@@ -41,7 +41,7 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
 <body>
 
 <nav>
-  <strong>07_02 Zadanie</strong>
+  <strong>Zadanie 07_02</strong>
   <a href="#k1">1 ZADANIE.md</a>
   <a href="#k2">2 SVG Logo</a>
   <a href="#k3">3 DESIGN.md</a>
@@ -136,27 +136,27 @@ pre .cm { color: #64748b; } pre .at { color: #fbbf24; } pre .st { color: #86efac
   <div class="uloha">
     <p>Oficiálny formát a pravidlá nájdeš na GitHube Google Labs: <a href="https://github.com/google-labs-code/design.md" target="_blank"><strong>github.com/google-labs-code/design.md</strong></a> (podrobná špecifikácia: <a href="https://github.com/google-labs-code/design.md/blob/main/docs/spec.md" target="_blank"><code>docs/spec.md</code></a>).</p>
 
-    <h3>3.1 Paleta, kontrast a písma</h3>
+    <h3>3.1 Paleta, písma a overenie (AI navrhne → ty vyberieš a skontroluješ)</h3>
     <ul>
-      <li>zvoľ <code>primary</code> = hlavná farba značky (tlačidlá, odkazy, logo) podľa positioningu (poraď sa s agentom)</li>
-      <li>doplň roly:
+      <li><strong>cieľ:</strong> potrebuješ <strong>1 farebnú paletu</strong> (7 rolí v HEX) a <strong>max. 2 písma z Google Fonts</strong> (1 na nadpisy, 1 na bežný text, so slovenskou diakritikou)</li>
+      <li><strong>požiadaj agenta</strong>, nech ti podľa <code>ZADANIE.md</code> a positioningu vygeneruje <strong>2–3 možnosti</strong> (každá možnosť = 1 paleta so 7 rolami + dvojica Google Fonts):
         <ul>
-          <li><code>ink</code> — farba textu</li>
+          <li><code>primary</code> — hlavná farba značky (tlačidlá, odkazy, logo)</li>
+          <li><code>on-primary</code> — farba textu/ikony <strong>na</strong> <code>primary</code> (napr. text na tlačidle)</li>
+          <li><code>ink</code> — farba bežného textu</li>
           <li><code>muted</code> — menej dôležitý text (popisky)</li>
           <li><code>bg</code> — pozadie stránky</li>
           <li><code>surface</code> — karty, pásy</li>
           <li><code>line</code> — čiary, okraje</li>
-          <li><code>on-primary</code> — text na tlačidle (väčšinou biela)</li>
         </ul>
       </li>
-      <li>over kontrast dvojíc (aspoň <strong>4,5 : 1</strong>) v <a href="https://webaim.org/resources/contrastchecker/" target="_blank">WebAIM Contrast Checker</a> alebo v DevTools:
+      <li><strong>z 2–3 možností si vyber 1 paletu a 2 písma</strong> (prípadne si odtiene doladíš alebo písma vyberieš sám na <code>fonts.google.com</code> s filtrom <strong>Language: Slovak</strong>) — <em><code>DESIGN.md</code> ešte agentom negeneruj, napíšeš ho sám v 3.2</em></li>
+      <li><strong>neber návrh od AI naslepo — over ho:</strong>
         <ul>
-          <li><code>ink</code> na <code>bg</code></li>
-          <li><code>muted</code> na <code>bg</code></li>
-          <li>biela na <code>primary</code></li>
+          <li><strong>kontrast</strong> (aspoň <strong>4,5 : 1</strong>) v <a href="https://webaim.org/resources/contrastchecker/" target="_blank">WebAIM Contrast Checker</a> alebo v DevTools pre 3 dvojice: <code>ink</code> na <code>bg</code>, <code>muted</code> na <code>bg</code>, <code>on-primary</code> na <code>primary</code> (ak niektorá neprejde, uprav odtieň)</li>
+          <li><strong>slovenskú diakritiku</strong> na <a href="https://fonts.google.com/" target="_blank"><code>fonts.google.com</code></a> v poli <em>„Type something“</em> touto vetou:</li>
         </ul>
       </li>
-      <li>na <code>fonts.google.com</code> otestuj max. <strong>2 písma</strong> touto vetou:</li>
     </ul>
     <pre>Ľubomír, šéfkuchár z Oravy, žiada rýchlu opravu kôlne.</pre>
 
@@ -235,7 +235,7 @@ spoľahlivý, vecný. Svetlá téma. Logo: …
 
     <h3>3.3 Automatická kontrola cez oficiálny Google linter!</h3>
     <p>V termináli VS Code spusti oficiálny validátor (na Windows použi alias <code>designmd</code>) a oprav prípadné chyby kontrastu alebo preklepy:</p>
-    <pre>npx -p @google/design.md designmd lint DESIGN.md</pre>
+    <pre>npx.cmd -p @google/design.md designmd lint _zadanie\DESIGN.md</pre>
     <p><em>Tip:</em> Ak budeš niekedy neskôr nechávať <code>DESIGN.md</code> dopĺňať AI agentom, vždy daj do promptu odkaz <code>https://github.com/google-labs-code/design.md</code>, nech formát neháda.</p>
     <div class="check">✅ <code>DESIGN.md</code> prešiel kontrolou <code>designmd lint DESIGN.md</code> (0 chýb), má kontrast ≥ 4,5:1 a otestované SK fonty.</div>
   </div>
